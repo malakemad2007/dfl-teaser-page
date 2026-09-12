@@ -3178,3 +3178,390 @@ textarea:focus-visible {
     font-size: 9rem;
   }
 }
+
+
+/* ==========================================================================\n   DFL 2026 refinement layer — requested sections only\n   Solid editorial composition. No glass, gradients, rainbow color, or cards.\n   ========================================================================== */
+
+/* Keep the navigation calm and legible on small screens. */
+#navbar {
+  background: var(--white) !important;
+  backdrop-filter: none !important;
+}
+
+#navbar.scrolled {
+  border-radius: 0;
+  top: 0;
+  width: 100%;
+  border-left: 0;
+  border-right: 0;
+  box-shadow: 0 12px 28px rgba(30, 58, 138, 0.08);
+}
+
+#navbar .nav-join {
+  border-radius: 0;
+  padding: 0.7rem 0.95rem;
+  letter-spacing: 0.13em;
+}
+
+#mobile-menu {
+  border-top: 2px solid var(--dark);
+}
+
+/* Youth section: reduce the poster feeling and make the founder's reason the hero. */
+.youth-kinetic {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.youth-kinetic__grid {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 8vw, 9rem);
+}
+
+.youth-kinetic__title {
+  max-width: 7ch;
+  font-size: clamp(4.5rem, 10.5vw, 10rem);
+  letter-spacing: -0.1em;
+  line-height: 0.76;
+}
+
+.youth-kinetic__title span:nth-child(2) {
+  padding-left: 0.22em;
+}
+
+.youth-kinetic__title span:nth-child(3) {
+  padding-left: 0.04em;
+}
+
+.youth-kinetic__title span:nth-child(4) {
+  padding-left: 0.16em;
+}
+
+.youth-kinetic__story {
+  max-width: 650px;
+  border-top: 2px solid var(--dark);
+  padding-top: clamp(2rem, 4vw, 4rem);
+}
+
+.youth-kinetic__lead {
+  max-width: 15ch;
+  font-size: clamp(2.3rem, 4.6vw, 4.8rem);
+  letter-spacing: -0.075em;
+  line-height: 0.94;
+}
+
+.youth-kinetic__body {
+  max-width: 58ch;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  font-size: 1.05rem;
+}
+
+.youth-kinetic__answer {
+  max-width: 38rem;
+  border-top: 1px solid var(--dark);
+  padding-top: 1.2rem;
+}
+
+.youth-kinetic__answer p {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  letter-spacing: -0.05em;
+}
+
+.youth-kinetic__cross {
+  width: 9rem;
+  height: 2px;
+  top: 15%;
+  right: 4%;
+  transform: rotate(0deg);
+}
+
+/* Ecosystem: a clear route instead of four feature cards. */
+.entry-room {
+  border-top: 2px solid var(--secondary);
+}
+
+.entry-room__title {
+  max-width: 8ch;
+  font-size: clamp(4.5rem, 12vw, 12rem);
+  letter-spacing: -0.1em;
+  line-height: 0.78;
+}
+
+.entry-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.entry-row {
+  min-height: 430px;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) minmax(260px, 0.7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  padding: clamp(2.5rem, 6vw, 6rem) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.entry-row__number {
+  align-self: start;
+  padding-top: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+.entry-row__title {
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  letter-spacing: -0.09em;
+  line-height: 0.8;
+}
+
+.entry-row__text {
+  max-width: 48ch;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.entry-row__media {
+  min-height: 260px;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.entry-row__media img {
+  max-width: 220px;
+  max-height: 220px;
+}
+
+/* Centered connect bar with one deliberate rhythm. */
+.connect-bar {
+  min-height: 154px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-width: 4px;
+  border-bottom-width: 4px;
+}
+
+.connect-bar > div {
+  width: 100%;
+  flex-direction: row;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+.connect-bar .connect-link {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.connect-bar .connect-link i {
+  font-size: 1.35rem;
+}
+
+/* Footer form: a clean writing line, not a generic input stack. */
+.footer-close__grid {
+  align-items: start;
+}
+
+.footer-close__form {
+  border-top: 2px solid var(--white);
+  padding-top: 1.2rem;
+}
+
+.footer-close__form-head {
+  margin-bottom: 2rem;
+}
+
+.contact-form--close {
+  gap: 1.1rem;
+}
+
+.contact-form--close .form-field input,
+.contact-form--close .form-field textarea {
+  font-size: 1.05rem;
+  padding: 0.45rem 0 0.9rem;
+}
+
+.contact-form--close .form-submit {
+  border-radius: 0;
+  min-height: 3.2rem;
+  padding-inline: 1.2rem;
+}
+
+/* 2026 modal: a solid editorial sheet with no floating rounded card. */
+.modal {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+  background: rgba(30, 58, 138, 0.82);
+}
+
+.modal-panel {
+  width: min(100%, 760px);
+  max-height: 100vh;
+  min-height: min(520px, 100vh);
+  overflow: auto;
+  margin-left: auto;
+  padding: clamp(2.5rem, 7vw, 6rem);
+  border: 0;
+  border-top: 12px solid var(--secondary);
+  border-radius: 0;
+  box-shadow: none;
+  animation: modalReveal 420ms var(--ease-out) both;
+}
+
+.modal-panel--purple {
+  border-top-color: var(--primary);
+}
+
+.modal-close {
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 2px solid var(--dark);
+  border-radius: 0;
+}
+
+.modal-close:hover {
+  transform: rotate(0deg);
+  background: var(--secondary);
+}
+
+.modal-mark {
+  width: auto;
+  height: auto;
+  margin-bottom: 2rem;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--dark) !important;
+}
+
+.modal-mark svg {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.modal-title {
+  max-width: 10ch;
+  font-size: clamp(3.2rem, 8vw, 7rem);
+  line-height: 0.8;
+}
+
+.modal-copy {
+  max-width: 40ch;
+  margin: 2rem 0 2.5rem;
+  font-size: 1.08rem;
+}
+
+.modal-action {
+  border-radius: 0;
+}
+
+@media (max-width: 900px) {
+  .youth-kinetic__grid,
+  .entry-row {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-row {
+    min-height: 0;
+    gap: 1.5rem;
+  }
+
+  .entry-row__number {
+    padding-top: 0;
+  }
+
+  .entry-row__media {
+    min-height: 180px;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+    padding-top: 1.5rem;
+  }
+
+  .connect-bar > div {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #navbar .h-16 {
+    height: 4.5rem;
+  }
+
+  .youth-kinetic {
+    min-height: 0;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .youth-kinetic__title {
+    max-width: 8ch;
+    font-size: clamp(4rem, 20vw, 6.7rem);
+  }
+
+  .youth-kinetic__body {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .youth-kinetic__edge {
+    display: none;
+  }
+
+  .entry-room__header {
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+  }
+
+  .entry-room__eyebrow,
+  .entry-room__subline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .entry-row__title {
+    font-size: clamp(3.5rem, 17vw, 6rem);
+  }
+
+  .entry-row__media img {
+    max-width: 170px;
+    max-height: 170px;
+  }
+
+  .connect-bar {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .connect-bar .flex {
+    gap: 0.7rem;
+  }
+
+  .connect-bar .connect-link {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .modal-panel {
+    width: 100%;
+    min-height: 70vh;
+    padding: 3.5rem 1.5rem 2rem;
+    border-top-width: 8px;
+  }
+
+  .modal-close {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .modal-title {
+    font-size: clamp(3.2rem, 16vw, 5.5rem);
+  }
+}

@@ -1,0 +1,71 @@
+/* Dear Future Luminary — 2026 refinement layer
+   Loaded from client/index.html so the page structure remains untouched. */
+:root { --dfl-purple:#a488f4; --dfl-yellow:#facc15; --dfl-blue:#1e3a8a; }
+html { scroll-behavior:smooth; }
+body { overflow-x:hidden; }
+* { -webkit-tap-highlight-color:transparent; }
+
+/* Solid navigation: crisp, compact, and never glassy. */
+nav.fixed { background:#fff !important; backdrop-filter:none !important; box-shadow:0 1px 0 rgba(30,58,138,.12); }
+nav.fixed a { letter-spacing:.05em; }
+nav.fixed button { border-radius:0 !important; letter-spacing:.1em; }
+nav.fixed .backdrop-blur-xl { backdrop-filter:none !important; border-radius:0 !important; box-shadow:none !important; border-top:2px solid var(--dfl-blue); }
+
+/* The live build's youth story gets a more deliberate editorial rhythm. */
+section:first-of-type + section { border-top:1px solid rgba(30,58,138,.16); }
+section:first-of-type + section h2 { letter-spacing:-.095em; line-height:.78; }
+section:first-of-type + section p { max-width:38rem; }
+
+/* Ecosystem rows: replace rounded feature-card energy with a route system. */
+#what-you-find article { border-radius:0 !important; box-shadow:none !important; border-top:2px solid rgba(255,255,255,.28); border-bottom:1px solid rgba(255,255,255,.2); }
+#what-you-find article > div { border-radius:0 !important; }
+#what-you-find article img { max-height:15rem; }
+
+/* Programs: no cards, no gradient overlays. */
+#programs .logos-carousel > div { border-radius:0 !important; box-shadow:none !important; border:0 !important; border-top:1px solid rgba(30,58,138,.16) !important; border-bottom:1px solid rgba(30,58,138,.16) !important; }
+#programs .logos-carousel > div > div:first-child { display:none; }
+#programs .logos-carousel > div:hover { transform:translateY(-8px); }
+#programs .logos-carousel img { filter:grayscale(1); opacity:.78; }
+#programs .logos-carousel > div:hover img { filter:grayscale(0); opacity:1; }
+
+/* Mission: make the promise specific and remove the old rounded card treatment. */
+#mission h2 { letter-spacing:-.1em; }
+#mission .max-w-7xl > div > div:nth-child(2) { transform:none !important; }
+#mission .max-w-7xl > div > div:nth-child(2) > div { border-radius:0 !important; box-shadow:none !important; border-left:2px solid var(--dfl-blue); border-top:2px solid var(--dfl-blue); }
+#mission .max-w-7xl > div > div:nth-child(2) .rounded-full { border-radius:0 !important; width:1rem; height:1rem; }
+
+/* FAQ touch targets and premium line work. */
+#faq button { min-height:4.5rem; border-radius:0 !important; }
+#faq button > div:last-child { border-radius:0 !important; }
+
+/* Footer/contact: the form reads like a note, not a generic SaaS input. */
+footer form input, footer form textarea { border-radius:0 !important; background:transparent !important; border:0 !important; border-bottom:1px solid rgba(255,255,255,.5) !important; padding-left:0 !important; }
+footer form input:focus, footer form textarea:focus { border-bottom-color:var(--dfl-yellow) !important; box-shadow:none !important; }
+footer form button { border-radius:0 !important; }
+footer .rounded-3xl, footer .rounded-[2rem] { border-radius:0 !important; }
+
+/* Small, palette-only cursor. */
+@media (pointer:fine) {
+  body, a, button, input, textarea { cursor:none !important; }
+  body::after { content:""; position:fixed; width:7px; height:7px; border-radius:50%; background:var(--dfl-yellow); border:1px solid var(--dfl-blue); pointer-events:none; z-index:99999; transform:translate(-50%,-50%); left:var(--dfl-cursor-x,-10px); top:var(--dfl-cursor-y,-10px); transition:width .16s ease,height .16s ease,background .16s ease; }
+  body.dfl-cursor-active::after { width:13px; height:13px; background:var(--dfl-purple); }
+}
+
+/* Modals: full-height editorial sheets, no dated floating dialog. */
+.modal-content { border-radius:0 !important; box-shadow:none !important; border-top:10px solid var(--dfl-yellow); width:min(100%,760px) !important; min-height:min(520px,100vh); animation:dflSheetIn .42s cubic-bezier(.23,1,.32,1) both !important; }
+.fixed.inset-0:has(.modal-content) { align-items:stretch !important; justify-content:flex-end !important; padding:0 !important; background:rgba(30,58,138,.84) !important; }
+@keyframes dflSheetIn { from { opacity:0; transform:translateX(3rem); } to { opacity:1; transform:translateX(0); } }
+
+@media (max-width:900px) {
+  #what-you-find article { min-height:0 !important; }
+  #mission h2 { font-size:clamp(3.7rem,15vw,7rem); }
+}
+@media (max-width:640px) {
+  nav.fixed { padding-left:.75rem !important; padding-right:.75rem !important; }
+  nav.fixed .max-w-7xl { padding-left:.25rem !important; padding-right:.25rem !important; }
+  nav.fixed button { padding:.75rem 1rem !important; }
+  #what-you-find article { padding:2rem 1.25rem !important; }
+  #programs .logos-carousel > div { width:11rem !important; height:11rem !important; padding:1.5rem !important; }
+  .modal-content { width:100% !important; min-height:72vh; padding:3.5rem 1.25rem 2rem !important; border-top-width:8px; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
