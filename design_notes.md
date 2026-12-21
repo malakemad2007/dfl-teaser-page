@@ -30,3 +30,8 @@
 - **Mission Section:** Use a large, bold statement with a high-contrast background (already has this, but can be refined).
 - **FAQ Section:** Clean, borderless or subtle border accordions.
 - **CTA Section:** Large, rounded container with a gradient or solid bold color.
+
+
+## 6. Same-theme depth pass
+
+The existing Dear Future Luminary palette and rounded, friendly visual language remain the source of truth: purple `#a488f4`, yellow `#facc15`, navy `#1e3a8a`, soft whites, rounded containers, and the current copy/section structure. The refinement layer adds a CSS 3D orb/orbit treatment to the hero, pointer-responsive parallax, scroll reveal choreography, a slim reading-progress rail, and more intentional hover depth. These enhancements are additive and respect `prefers-reduced-motion`; they do not replace the page or its theme.
