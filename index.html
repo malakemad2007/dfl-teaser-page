@@ -288,7 +288,8 @@
   .say .note{display:none;font-size:12.5px;color:#FFE7A8;line-height:1.4}
   .legal{margin-top:clamp(24px,4vw,40px);padding:16px 0 22px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:rgba(255,255,255,.45)}
 
-  .sec,.close{scroll-margin-top:92px}
+  .sec,.close{scroll-margin-top:clamp(96px,9vw,124px)}
+  .sec>.wrap>:first-child,.close>.wrap>:first-child{scroll-margin-top:clamp(96px,9vw,124px)}
 
   /* ---------- motion ---------- */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--d,0ms)}
