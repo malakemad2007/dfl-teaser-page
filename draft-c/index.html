@@ -105,7 +105,6 @@
   .scroll-hint{display:none;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;flex-direction:column;align-items:center;gap:8px;color:var(--dim)}
   .scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(180deg,transparent,var(--violet));animation:drop 2.4s ease-in-out infinite}
   @keyframes drop{0%,100%{opacity:.2;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
-  @media(min-width:760px){ .scroll-hint{display:flex} }
 
   /* chapter sections */
   .sec{position:relative;padding:clamp(64px,10vw,140px) 0;overflow:hidden}
@@ -295,7 +294,6 @@
         <div><b>5+</b><span>Countries reached</span></div>
       </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span class="label" style="font-size:8px">Scroll</span><i></i></div>
   </section>
 
   <!-- ============ I. WHAT THIS IS ============ -->
