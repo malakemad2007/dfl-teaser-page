@@ -234,6 +234,34 @@
     *{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
   }
+  /* ---------- motion layer ---------- */
+  .prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--violet));z-index:90;pointer-events:none}
+  .bar{transition:box-shadow .3s ease}
+  .bar.stuck{box-shadow:0 14px 34px -22px rgba(21,38,92,.55)}
+  .nav a{transition:border-color .2s ease,color .2s ease}
+  .nav a.active{border-bottom-color:var(--ink)}
+  .js .w{display:inline-block;will-change:transform,opacity}
+  .js .split .w{opacity:0;transform:translateY(.5em)}
+  .js .split.in .w{opacity:1;transform:none;transition:opacity .5s ease,transform .85s cubic-bezier(.16,1,.3,1)}
+  .path{--mx:50%;--my:50%}
+  .path::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx) var(--my),rgba(164,136,244,.17),transparent 64%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+  .path:hover::after{opacity:1}
+  .path .num{transition:color .25s ease,transform .25s ease}
+  .path:hover .num{color:var(--gold);transform:translateX(4px)}
+  .progs div{transition:transform .45s cubic-bezier(.16,1,.3,1),background .3s ease}
+  .progs div:hover{transform:translateY(-4px)}
+  .btn{will-change:transform}
+  details[open] p{animation:faqIn .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes faqIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+  .sheet a.big,.sheet .join,.sheet .mail{transition:opacity .5s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+  .sheet[data-open="false"] a.big,.sheet[data-open="false"] .join,.sheet[data-open="false"] .mail{opacity:0;transform:translateY(16px)}
+  .sheet[data-open="true"] a.big:nth-child(2){transition-delay:.04s}
+  .sheet[data-open="true"] a.big:nth-child(3){transition-delay:.09s}
+  .sheet[data-open="true"] a.big:nth-child(4){transition-delay:.14s}
+  .sheet[data-open="true"] a.big:nth-child(5){transition-delay:.19s}
+  .sheet[data-open="true"] .join{transition-delay:.24s}
+  .sheet[data-open="true"] .mail{transition-delay:.3s}
+
   :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
   html{scroll-behavior:smooth}
   section[id],footer{scroll-margin-top:78px}
@@ -242,6 +270,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
 
 <header class="bar">
   <div class="wrap bar-in">
@@ -486,6 +515,127 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  /* ---------- motion ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // stagger any group of reveal siblings
+  document.querySelectorAll('.reveal').forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    const i = sibs.indexOf(el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 6) * 70 + 'ms';
+  });
+
+  if (!reduce) {
+    // word-by-word rise for the big display lines
+    const splitWords = (root) => {
+      root.classList.add('split');
+      const walk = (node) => {
+        [...node.childNodes].forEach(child => {
+          if (child.nodeType === 3) {
+            if (!child.textContent.trim()) return;
+            const frag = document.createDocumentFragment();
+            child.textContent.split(/(\s+)/).forEach(w => {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+              const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w;
+              frag.appendChild(sp);
+            });
+            child.replaceWith(frag);
+          } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+            walk(child);
+          }
+        });
+      };
+      walk(root);
+      root.querySelectorAll('.w').forEach((w, i) => w.style.transitionDelay = i * 42 + 'ms');
+    };
+    document.querySelectorAll('.hero h1, .sec-head h2, .join h2').forEach(splitWords);
+
+    const sio = new IntersectionObserver((es) => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); sio.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.split').forEach(el => {
+      if (el.closest('.hero')) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+      else sio.observe(el);
+    });
+
+    // count the stats up when they come into view
+    document.querySelectorAll('.stats b').forEach(el => {
+      const m = el.textContent.match(/^(\d+)(\+?)$/);
+      if (!m) return;
+      const end = +m[1], suf = m[2];
+      el.textContent = '0' + suf;
+      const bio = new IntersectionObserver((es) => {
+        es.forEach(e => {
+          if (!e.isIntersecting) return;
+          bio.unobserve(el);
+          const t0 = performance.now();
+          const tick = (t) => {
+            const p = Math.min(1, (t - t0) / 1200);
+            el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.6 });
+      bio.observe(el);
+    });
+
+    // scroll: progress line, stuck header, ticker speed, star drift, active nav
+    const prog = document.getElementById('prog');
+    const bar = document.querySelector('.bar');
+    const track = document.querySelector('.ticker-track');
+    const art = document.querySelector('.hero-art');
+    let lastY = window.scrollY, tkTimer = null, ticking = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (prog) prog.style.width = Math.min(100, (y / Math.max(max, 1)) * 100) + '%';
+      if (bar) bar.classList.toggle('stuck', y > 8);
+      if (art && y < innerHeight * 1.6) art.style.transform = 'translateY(' + (y * 0.1).toFixed(1) + 'px)';
+      const vel = Math.abs(y - lastY); lastY = y;
+      if (track && track.getAnimations) {
+        const a = track.getAnimations()[0];
+        if (a) {
+          a.playbackRate = 1 + Math.min(6, vel * 0.07);
+          clearTimeout(tkTimer);
+          tkTimer = setTimeout(() => { a.playbackRate = 1; }, 200);
+        }
+      }
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+
+    const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+    const nio = new IntersectionObserver((es) => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navLinks.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) nio.observe(t); });
+
+    // pointer glow on the four ways + magnetic buttons
+    document.querySelectorAll('.path').forEach(p => {
+      p.addEventListener('pointermove', ev => {
+        const r = p.getBoundingClientRect();
+        p.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
+        p.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100) + '%');
+      });
+    });
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('pointermove', ev => {
+        const r = b.getBoundingClientRect();
+        const dx = (ev.clientX - (r.left + r.width / 2)) / r.width;
+        const dy = (ev.clientY - (r.top + r.height / 2)) / r.height;
+        b.style.transform = 'translate(' + (dx * 6).toFixed(1) + 'px,' + (dy * 4 - 2).toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
   }
 
   const form = document.getElementById('contact');
