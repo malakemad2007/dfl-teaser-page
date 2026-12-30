@@ -5,274 +5,373 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dear Future Luminary — free, always</title>
 <meta name="description" content="A list of fully funded, merit-based opportunities for students, written by a student. Free, always.">
+<meta name="theme-color" content="#FBFAF7">
 <link rel="icon" href="dfl-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F7F5EF;
-    --grey:#E8E5EF;
-    --navy:#1C2557;
-    --navy-deep:#141B41;
+    --ink:#1C2557;
+    --ink-2:#333B69;
+    --ink-3:#6A7099;
+    --paper:#FBFAF7;
+    --surface:#FFFFFF;
+    --mist:#F1EEFA;
+    --line:rgba(28,37,87,.10);
     --purple:#6A4BE0;
-    --purple-soft:#DED6FB;
-    --yellow:#FFC83D;
+    --violet:#8E6BF0;
     --pink:#FF4F8B;
-    --disp:'Archivo Black','Arial Black',sans-serif;
-    --sans:'Work Sans','Helvetica Neue',Arial,sans-serif;
-    --mono:'JetBrains Mono','Courier New',monospace;
+    --yellow:#FFC83D;
+    --r-xs:12px; --r-sm:16px; --r:22px; --r-lg:28px; --r-xl:38px;
+    --sh-1:0 1px 2px rgba(28,37,87,.05), 0 6px 18px -8px rgba(28,37,87,.14);
+    --sh-2:0 2px 6px rgba(28,37,87,.05), 0 14px 34px -16px rgba(28,37,87,.20), 0 34px 64px -44px rgba(106,75,224,.40);
+    --sh-3:0 3px 10px rgba(28,37,87,.06), 0 22px 48px -18px rgba(28,37,87,.20), 0 48px 96px -56px rgba(255,79,139,.36);
+    --disp:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+    --sans:'Inter','Helvetica Neue',Arial,sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+    --pad:clamp(18px,5vw,44px);
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
-    margin:0;background:var(--paper);color:var(--navy);
-    font-family:var(--sans);font-size:17px;line-height:1.55;
+    margin:0;background:var(--paper);color:var(--ink-2);
+    font-family:var(--sans);font-size:17px;line-height:1.62;
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
-  ::selection{background:var(--yellow);color:var(--navy)}
-  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{margin:0;font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:-.015em}
-  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
-  .rule{height:2px;background:var(--navy);border:0;margin:0}
-  .hair{height:1px;background:rgba(28,37,87,.22);border:0;margin:0}
-  .dot{display:inline-block;width:7px;height:7px;background:var(--pink);vertical-align:1px;margin-right:9px}
+  ::selection{background:rgba(255,200,61,.55);color:var(--ink)}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+  h1,h2,h3{margin:0;font-family:var(--disp);color:var(--ink);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+  h1{font-size:clamp(42px,9.2vw,92px);line-height:.98;letter-spacing:-.04em}
+  h2{font-size:clamp(29px,5.2vw,52px);line-height:1.03}
+  h3{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.2;letter-spacing:-.02em}
+  p{margin:0}
+  h1,h2{text-wrap:balance}
+  p{text-wrap:pretty}
+  .grad{background:linear-gradient(104deg,#6A4BE0 0%,#8E6BF0 38%,#FF4F8B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(16px,1.3vw,18.5px);color:var(--ink-2)}
+  .label{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-3)}
 
-  /* ---------- top bar ---------- */
-  .bar{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:2px solid var(--navy)}
-  .bar-in{display:flex;align-items:center;gap:12px;height:60px}
-  .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .brand img{width:26px;height:26px}
-  .brand b{font-family:var(--disp);font-weight:400;font-size:13px;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar .btn{margin-left:auto;flex:none}
+  /* ---------- header ---------- */
+  .bar{position:sticky;top:0;z-index:60;padding:10px 0 0}
+  .bar-in{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:10px 12px 10px 14px;border-radius:999px;
+    background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);
+    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+    box-shadow:0 1px 2px rgba(28,37,87,.04),0 10px 30px -18px rgba(28,37,87,.35);
+    transition:box-shadow .45s var(--ease),background .45s var(--ease),transform .45s var(--ease);
+  }
+  .bar.stuck .bar-in{box-shadow:0 2px 8px rgba(28,37,87,.06),0 18px 40px -22px rgba(28,37,87,.40);background:rgba(255,255,255,.82)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand img{width:30px;height:30px;flex:none}
+  .brand b{font-family:var(--disp);font-weight:600;font-size:15.5px;color:var(--ink);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav{display:none;align-items:center;gap:2px;margin-left:auto;margin-right:6px}
+  .nav a{font-size:14px;font-weight:500;color:var(--ink-3);padding:8px 12px;border-radius:999px;transition:color .3s var(--ease),background .3s var(--ease)}
+  .nav a:hover{color:var(--ink);background:rgba(28,37,87,.055)}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-    padding:11px 15px;border:2px solid var(--navy);background:var(--navy);color:var(--paper);
-    box-shadow:4px 4px 0 var(--purple);transition:transform .12s,box-shadow .12s;
+    font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;
+    padding:12px 22px;border-radius:999px;border:0;cursor:pointer;
+    background:linear-gradient(120deg,#6A4BE0,#8E6BF0);color:#fff;
+    box-shadow:0 2px 6px rgba(106,75,224,.28),0 14px 30px -14px rgba(106,75,224,.65);
+    transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),filter .35s var(--ease-out);
   }
-  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--purple)}
-  .btn.ghost{background:transparent;color:var(--navy);box-shadow:4px 4px 0 var(--grey)}
-  .btn.ghost:hover{box-shadow:2px 2px 0 var(--grey)}
-  .btn.big{padding:15px 20px;font-size:12px}
-
+  .btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(106,75,224,.30),0 22px 44px -16px rgba(106,75,224,.70)}
+  .btn:active{transform:translateY(0) scale(.99)}
+  .btn.sm{padding:10px 18px;font-size:14px}
+  .btn.ghost{background:rgba(255,255,255,.78);color:var(--ink);border:1px solid rgba(28,37,87,.12);box-shadow:var(--sh-1)}
+  .btn.ghost:hover{box-shadow:var(--sh-2)}
+  .btn.sun{background:linear-gradient(120deg,#FFC83D,#FFDA7A);color:#3A2A00;box-shadow:0 2px 6px rgba(255,200,61,.35),0 16px 34px -14px rgba(255,200,61,.75)}
+  .btn.sun:hover{box-shadow:0 4px 12px rgba(255,200,61,.40),0 24px 46px -16px rgba(255,200,61,.80)}
   /* ---------- hero ---------- */
-  .hero{padding:26px 0 0}
-  .spec{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:var(--navy);margin-bottom:22px}
-  .spec span{white-space:nowrap}
-  .mast{font-size:clamp(46px,13.2vw,120px);line-height:.84;letter-spacing:-.02em}
-  .mast .ln{display:block}
-  .mast .ln:nth-child(2){padding-left:.06em}
-  .mast .ln:nth-child(3){padding-left:.12em}
-  .mast em{font-style:normal;color:var(--purple)}
-  .tagline{font-family:var(--sans);font-style:italic;font-weight:500;font-size:clamp(17px,4.4vw,26px);color:var(--navy);margin:16px 0 0;letter-spacing:-.01em}
-  .tagline u{text-decoration:none;background:linear-gradient(var(--yellow),var(--yellow)) 0 88%/100% 38% no-repeat}
-  .hero p.lede{max-width:34em;margin:20px 0 0}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
-  .stamp{
-    display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-    background:var(--yellow);color:var(--navy);border:2px solid var(--navy);padding:7px 10px;
-    transform:rotate(-3deg);box-shadow:3px 3px 0 var(--navy);margin:0 0 18px;
+  .hero{padding:clamp(10px,2vw,18px) 0 0}
+  .hero-panel{
+    position:relative;overflow:hidden;border-radius:var(--r-xl);
+    padding:clamp(24px,4.6vw,56px) clamp(20px,4.4vw,54px) clamp(20px,3.4vw,44px);
+    background:
+      radial-gradient(115% 95% at 8% -10%, #EFE8FF 0%, rgba(239,232,255,0) 58%),
+      radial-gradient(90% 80% at 96% 2%, #FFE6EF 0%, rgba(255,230,239,0) 55%),
+      radial-gradient(95% 85% at 74% 108%, #FFF1CE 0%, rgba(255,241,206,0) 62%),
+      linear-gradient(165deg,#F8F5FF 0%,#FDF8F3 52%,#FFFAEE 100%);
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:var(--sh-2);
   }
-  .ledger{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--navy);margin-top:34px}
-  .ledger div{padding:14px 12px 16px;border-left:1px solid rgba(28,37,87,.25)}
-  .ledger div:first-child{border-left:0;padding-left:0}
-  .ledger b{display:block;font-family:var(--disp);font-size:clamp(24px,6.4vw,40px);line-height:.9}
-  .ledger span{display:block;margin-top:7px}
+  .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.55;pointer-events:none}
+  .orb.a{width:min(52vw,420px);aspect-ratio:1;left:-8%;top:-22%;background:radial-gradient(circle,#B79BFF,#B79BFF00 70%)}
+  .orb.b{width:min(46vw,360px);aspect-ratio:1;right:-6%;top:6%;background:radial-gradient(circle,#FF9BBC,#FF9BBC00 70%);opacity:.42}
+  .orb.c{width:min(40vw,320px);aspect-ratio:1;right:18%;bottom:-24%;background:radial-gradient(circle,#FFD87A,#FFD87A00 70%);opacity:.40}
+  .hero-inner{position:relative;z-index:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(20px,3.4vw,34px)}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+    font-size:12.5px;font-weight:500;color:var(--ink);letter-spacing:.005em;
+    background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 1px 2px rgba(28,37,87,.04),0 8px 20px -14px rgba(28,37,87,.30);
+  }
+  .chip i{width:6px;height:6px;border-radius:50%;background:var(--pink);display:inline-block}
+  .hero h1{max-width:15ch}
+  .hero h1 .l2{display:block}
+  .tagline{margin-top:clamp(14px,2vw,22px);font-family:var(--disp);font-size:clamp(19px,2.6vw,27px);font-weight:500;color:var(--ink-2);letter-spacing:-.02em}
+  .tagline u{
+    text-decoration:none;padding:.06em .34em .1em;border-radius:999px;
+    background:linear-gradient(120deg,rgba(255,200,61,.85),rgba(255,200,61,.55));color:var(--ink);
+  }
+  .hero .lede{margin-top:clamp(18px,2.6vw,26px);max-width:34em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,3vw,30px)}
+  .stats{
+    position:relative;margin-top:clamp(26px,4vw,44px);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+    background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);
+    border-radius:var(--r-lg);overflow:hidden;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 2px rgba(28,37,87,.04),0 16px 40px -28px rgba(28,37,87,.45);
+  }
+  .stats div{padding:clamp(14px,2.2vw,22px) clamp(12px,2vw,22px);position:relative}
+  .stats div + div:before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:rgba(28,37,87,.09)}
+  .stats b{display:block;font-family:var(--disp);font-size:clamp(26px,4.6vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1;
+    background:linear-gradient(120deg,#6A4BE0,#FF4F8B);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stats span{display:block;margin-top:6px;font-size:12.5px;font-weight:500;color:var(--ink-3);letter-spacing:.01em}
 
   /* ---------- contents ---------- */
-  .contents{padding:46px 0 8px}
-  .contents ol{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid var(--navy)}
-  .contents li a{display:flex;align-items:baseline;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(28,37,87,.22);transition:background .12s}
-  .contents li a:hover{background:var(--grey)}
-  .contents .n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--purple);flex:none;width:24px}
-  .contents .t{font-family:var(--disp);font-size:clamp(17px,4.4vw,24px);text-transform:uppercase;letter-spacing:-.01em;line-height:1}
-  .contents .arr{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--navy);flex:none}
+  .contents{padding:clamp(34px,6vw,64px) 0 0}
+  .contents .head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .contents ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .contents a{
+    display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--r);
+    background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);
+    box-shadow:var(--sh-1);transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out),background .4s var(--ease);
+  }
+  .contents a:hover{transform:translateY(-2px);box-shadow:var(--sh-2);background:#fff}
+  .contents .n{
+    flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    font-size:12.5px;font-weight:600;color:var(--purple);
+    background:linear-gradient(150deg,#F2ECFF,#FFF0F5);border:1px solid rgba(106,75,224,.12);
+  }
+  .contents .t{font-family:var(--disp);font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.015em}
+  .contents .arr{margin-left:auto;color:var(--ink-3);transition:transform .4s var(--ease-out),color .4s var(--ease)}
+  .contents a:hover .arr{transform:translateX(4px);color:var(--purple)}
 
   /* ---------- sections ---------- */
-  .sec{padding:52px 0 8px;position:relative}
-  .sec-head{margin-bottom:22px}
-  .sec-head .num{display:block;font-family:var(--disp);font-size:15px;letter-spacing:.04em;color:var(--navy);margin-bottom:10px}
-  .sec-head .num i{font-style:normal;color:var(--purple)}
-  .sec-head h2{font-size:clamp(30px,8.2vw,62px)}
-  .sec-head h2 em{font-style:normal;color:var(--purple)}
-  .sec-head .sub{margin:14px 0 0;max-width:32em}
-  .sec-rule{border-top:2px solid var(--navy);margin:0 0 20px}
-
-  /* ---------- slips (cards) ---------- */
-  .slips{display:grid;gap:22px;margin-top:8px}
-  .slip{
-    position:relative;background:var(--paper);border:2px solid var(--navy);
-    box-shadow:7px 7px 0 var(--navy);padding:22px 18px 20px 24px;
-    transform:rotate(-.8deg);
+  .sec{padding:clamp(48px,8vw,96px) 0 0}
+  .sec-head{margin-bottom:clamp(20px,3vw,32px)}
+  .sec-head .kicker{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 8px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(28,37,87,.07);box-shadow:var(--sh-1);margin-bottom:16px}
+  .sec-head .kicker b{display:grid;place-items:center;width:22px;height:22px;border-radius:8px;font-size:11px;font-weight:600;color:#fff;background:linear-gradient(140deg,#6A4BE0,#FF4F8B)}
+  .sec-head .kicker span{font-size:12.5px;font-weight:500;color:var(--ink-3)}
+  .sec-head h2{max-width:20ch}
+  .sec-head .sub{margin-top:12px;max-width:34em;color:var(--ink-3);font-size:16.5px}
+  /* ---------- cards ---------- */
+  .ways{display:grid;gap:14px}
+  .card{
+    position:relative;background:var(--surface);border-radius:var(--r-lg);
+    padding:clamp(20px,3vw,28px);border:1px solid rgba(28,37,87,.06);
+    box-shadow:var(--sh-1);
+    transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out);
   }
-  .slip:nth-child(even){transform:rotate(.9deg);box-shadow:-7px 7px 0 var(--navy)}
-  .slip .rail{position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--purple)}
-  .slip:nth-child(2) .rail{background:var(--yellow)}
-  .slip:nth-child(3) .rail{background:var(--purple-soft)}
-  .slip:nth-child(4) .rail{background:var(--navy)}
-  .slip .k{display:block;margin-bottom:10px;color:var(--navy)}
-  .slip h3{font-size:clamp(20px,5.4vw,26px);line-height:.94;margin-bottom:10px;max-width:14em}
-  .slip p{margin:0;font-size:16px}
-  .slip .idx{
-    position:absolute;right:14px;top:-2px;font-family:var(--disp);font-size:38px;line-height:1;
-    color:transparent;-webkit-text-stroke:1.5px rgba(28,37,87,.35);
+  .card:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
+  .card .big{
+    position:absolute;right:clamp(16px,3vw,24px);top:clamp(14px,2.6vw,22px);
+    font-family:var(--disp);font-size:clamp(30px,4.4vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1;
+    background:linear-gradient(150deg,#6A4BE0,#FF4F8B);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;
   }
-  .tape{
-    position:absolute;width:86px;height:24px;background:var(--purple);opacity:.9;
-    transform:rotate(-8deg);left:22px;top:-13px;
-    clip-path:polygon(0 12%,6% 0,94% 4%,100% 18%,97% 88%,92% 100%,7% 96%,2% 82%);
-  }
-  .slip .tape{left:auto;right:34px;transform:rotate(6deg);background:var(--yellow)}
+  .card .k{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--purple);margin-bottom:12px}
+  .card .k i{width:8px;height:8px;border-radius:3px;background:linear-gradient(140deg,#6A4BE0,#FF4F8B);display:inline-block}
+  .card h3{max-width:16em;margin-bottom:8px}
+  .card p{font-size:15.8px;color:var(--ink-3);max-width:34em}
 
   /* ---------- founder ---------- */
-  .founder{display:grid;gap:26px;margin-top:6px}
-  .portrait{position:relative;margin:0;width:100%;max-width:360px}
-  .portrait img{border:2px solid var(--navy);box-shadow:9px 9px 0 var(--purple);width:100%}
-  .portrait figcaption{margin-top:12px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(28,37,87,.25);padding-top:8px}
-  .facts{margin-top:22px;border-top:2px solid var(--navy)}
-  .facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(28,37,87,.22)}
-  .facts div span:last-child{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:right}
-  .founder-copy h2{font-size:clamp(30px,8vw,54px);margin-bottom:16px}
-  .founder-copy h2 em{font-style:normal;color:var(--purple)}
-  .founder-copy p{margin:0 0 14px;max-width:33em}
+  .founder{display:grid;gap:16px}
+  .portrait{margin:0;background:var(--surface);border-radius:var(--r-lg);padding:10px;border:1px solid rgba(28,37,87,.06);box-shadow:var(--sh-2)}
+  .portrait img{width:100%;border-radius:20px;display:block}
+  .portrait figcaption{display:flex;justify-content:space-between;gap:10px;padding:12px 6px 4px;font-size:12.5px;color:var(--ink-3)}
+  .facts{background:rgba(255,255,255,.85);border-radius:var(--r);border:1px solid rgba(28,37,87,.06);box-shadow:var(--sh-1);padding:6px 16px;margin-top:14px}
+  .facts div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(28,37,87,.07);font-size:13.5px}
+  .facts div:last-child{border-bottom:0}
+  .facts span:first-child{color:var(--ink-3)}
+  .facts span:last-child{color:var(--ink);font-weight:600}
+  .founder-copy p{margin-bottom:14px;color:var(--ink-2);max-width:36em}
+  .founder-copy strong{color:var(--ink);font-weight:600}
+  .sig{margin-top:18px;font-size:12.5px;color:var(--ink-3);letter-spacing:.02em}
+  .quote{font-family:var(--disp);font-size:clamp(19px,2.6vw,25px);font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.28;margin-top:6px}
+  .norules{margin-top:18px;padding:14px 16px;border-radius:var(--r-sm);background:linear-gradient(140deg,#F6F1FF,#FFF3F7);font-size:13.5px;color:var(--ink-2);border:1px solid rgba(106,75,224,.10)}
 
   /* ---------- timeline ---------- */
-  .timeline{margin-top:10px;border-top:2px solid var(--navy)}
-  .stop{display:grid;grid-template-columns:1fr;gap:4px;padding:18px 0 20px;border-bottom:1px solid rgba(28,37,87,.22);position:relative}
-  .stop .when{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
-  .stop h3{font-size:clamp(19px,5.2vw,25px);line-height:.98;margin:4px 0 8px;max-width:20em}
-  .stop p{margin:0;max-width:38em;font-size:16px}
-  .stop .node{display:none}
+  .timeline{display:grid;gap:12px}
+  .stop{background:var(--surface);border-radius:var(--r);padding:clamp(18px,2.6vw,24px);border:1px solid rgba(28,37,87,.06);box-shadow:var(--sh-1);transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+  .stop:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+  .stop .when{display:inline-flex;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;color:var(--purple);background:linear-gradient(140deg,#F3EDFF,#FFF1F6);border:1px solid rgba(106,75,224,.10);margin-bottom:10px}
+  .stop h3{margin-bottom:6px}
+  .stop p{font-size:15.8px;color:var(--ink-3);max-width:44em}
 
-  /* ---------- stickers ---------- */
-  .sticker-sheet{background:var(--grey);border:2px solid var(--navy);padding:20px 16px;margin-top:8px;
-    display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  .sticker-sheet .st{background:var(--paper);border:2px solid var(--navy);padding:14px 10px;display:flex;align-items:center;justify-content:center;min-height:78px}
-  .sticker-sheet .st img{max-height:40px;width:auto;object-fit:contain}
-  .sticker-sheet .st:nth-child(3n){transform:rotate(-2deg)}
-  .sticker-sheet .st:nth-child(3n+1){transform:rotate(1.6deg)}
-  .sticker-sheet .st:nth-child(4n){box-shadow:4px 4px 0 var(--purple)}
-  .sheet-note{margin-top:14px;color:var(--navy)}
+  /* ---------- logos ---------- */
+  .logos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .logo{
+    background:var(--surface);border-radius:var(--r-sm);border:1px solid rgba(28,37,87,.06);
+    box-shadow:var(--sh-1);padding:16px 12px;display:grid;place-items:center;min-height:86px;
+    transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out);
+  }
+  .logo:hover{transform:translateY(-3px) scale(1.01);box-shadow:var(--sh-2)}
+  .logo img{max-height:36px;width:auto;object-fit:contain}
+  .sheet-note{margin-top:14px;font-size:12.5px;color:var(--ink-3)}
 
   /* ---------- faq ---------- */
-  .faq{margin-top:10px;border-top:2px solid var(--navy)}
-  .qa{border-bottom:1px solid rgba(28,37,87,.22)}
-  .qa summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:16px 0;font-family:var(--disp);font-size:clamp(16px,4.4vw,21px);text-transform:uppercase;line-height:1.05;letter-spacing:-.01em}
+  .faq{display:grid;gap:10px}
+  .qa{background:var(--surface);border-radius:var(--r);border:1px solid rgba(28,37,87,.06);box-shadow:var(--sh-1);overflow:hidden;transition:box-shadow .45s var(--ease-out)}
+  .qa[open]{box-shadow:var(--sh-2)}
+  .qa summary{
+    list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;
+    padding:18px clamp(16px,2.6vw,22px);
+    font-family:var(--disp);font-size:clamp(16.5px,2.1vw,20px);font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.25;
+  }
   .qa summary::-webkit-details-marker{display:none}
-  .qa summary .mk{flex:none;width:22px;height:22px;border:2px solid var(--navy);display:grid;place-items:center;font-family:var(--mono);font-size:12px;line-height:1;background:var(--yellow);margin-top:1px}
-  .qa[open] summary .mk{background:var(--purple);color:var(--paper)}
-  .qa .a{padding:0 0 18px 34px;max-width:36em}
-  .qa .a a{border-bottom:2px solid var(--purple)}
-
+  .qa summary .mk{
+    flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(140deg,#F2ECFF,#FFEFF5);color:var(--purple);
+    font-family:var(--sans);font-size:16px;font-weight:500;line-height:1;
+    transition:transform .4s var(--ease-out),background .4s var(--ease),color .4s var(--ease);
+  }
+  .qa[open] summary .mk{background:linear-gradient(140deg,#6A4BE0,#FF4F8B);color:#fff;transform:rotate(45deg)}
+  .qa .a{padding:0 clamp(16px,2.6vw,22px) 20px 60px;color:var(--ink-3);font-size:15.8px}
+  .qa .a a{color:var(--purple);font-weight:500;border-bottom:1px solid rgba(106,75,224,.3)}
   /* ---------- closing ---------- */
-  .close{margin-top:54px;background:var(--navy);color:var(--paper);padding:44px 0 40px}
-  .close h2{font-size:clamp(30px,8.6vw,64px);color:var(--paper)}
-  .close h2 u{text-decoration:none;color:var(--navy);background:var(--yellow);padding:0 .1em;box-decoration-break:clone}
-  .close p{color:rgba(247,245,239,.82);max-width:34em;margin:16px 0 0}
-  .close .cta-row{margin-top:24px}
-  .close .btn{background:var(--yellow);color:var(--navy);border-color:var(--paper);box-shadow:4px 4px 0 var(--purple)}
-  .close .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:4px 4px 0 rgba(255,200,61,.9)}
-  .close .mail{margin-top:20px;color:rgba(247,245,239,.72)}
-  .close .mail a{border-bottom:1px solid var(--yellow)}
+  .close{padding:clamp(48px,8vw,92px) 0 0}
+  .close-panel{
+    position:relative;overflow:hidden;border-radius:var(--r-xl);
+    padding:clamp(30px,5.4vw,64px) clamp(22px,4.6vw,56px);
+    background:
+      radial-gradient(80% 90% at 6% 0%, rgba(142,107,240,.55) 0%, rgba(142,107,240,0) 55%),
+      radial-gradient(70% 80% at 92% 8%, rgba(255,79,139,.42) 0%, rgba(255,79,139,0) 58%),
+      radial-gradient(90% 90% at 60% 112%, rgba(255,200,61,.30) 0%, rgba(255,200,61,0) 60%),
+      linear-gradient(160deg,#20265A 0%,#1C2557 60%,#231E4F 100%);
+    box-shadow:var(--sh-3);
+  }
+  .close-panel h2{color:#fff;max-width:18ch}
+  .close-panel h2 u{text-decoration:none;padding:.04em .3em .08em;border-radius:14px;background:linear-gradient(120deg,#FFC83D,#FFD87A);color:#2B2000;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .close-panel p{color:rgba(255,255,255,.78);margin-top:16px;max-width:34em}
+  .close-panel .cta-row{margin-top:clamp(22px,3vw,30px)}
+  .close-panel .mail{margin-top:18px;font-size:13px;color:rgba(255,255,255,.62)}
+  .close-panel .mail a{color:#FFE7A8;border-bottom:1px solid rgba(255,231,168,.45);padding-bottom:1px}
+  .close-panel .btn.ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.26);box-shadow:none;backdrop-filter:blur(8px)}
+  .close-panel .btn.ghost:hover{background:rgba(255,255,255,.17);box-shadow:none}
 
   /* ---------- footer ---------- */
-  .foot{background:var(--navy-deep);color:var(--paper);padding:34px 0 0}
-  .foot-mast{font-family:var(--disp);font-size:clamp(34px,10vw,72px);line-height:.86;text-transform:uppercase;letter-spacing:-.02em}
-  .foot-mast em{font-style:normal;color:var(--purple-soft)}
-  .foot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:28px}
-  .foot h4{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,245,239,.6)}
-  .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .foot a{border-bottom:1px solid rgba(247,245,239,.25)}
-  .foot .legal{margin-top:28px;padding:16px 0 18px;border-top:1px solid rgba(247,245,239,.2);display:flex;flex-wrap:wrap;gap:8px 18px;color:rgba(247,245,239,.6)}
-  .ticker{margin-top:18px;background:var(--yellow);color:var(--navy);border-top:2px solid var(--navy);overflow:hidden}
-  .ticker-track{display:flex;width:max-content;animation:slide 26s linear infinite}
-  .ticker-track span{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;white-space:nowrap}
+  .foot{margin-top:clamp(44px,7vw,84px)}
+  .marquee{overflow:hidden;padding:12px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .marquee-track{display:flex;width:max-content;animation:slide 38s linear infinite}
+  .marquee span{display:inline-flex;align-items:center;gap:12px;padding:0 18px;font-size:12.5px;font-weight:500;color:var(--ink-3);white-space:nowrap}
+  .marquee span b{width:6px;height:6px;border-radius:50%;background:linear-gradient(140deg,#6A4BE0,#FF4F8B)}
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+  .foot-body{background:linear-gradient(170deg,#1C2557 0%,#191F49 100%);color:#fff;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:clamp(30px,5vw,54px) 0 0;box-shadow:0 -20px 60px -40px rgba(28,37,87,.6)}
+  .foot-mast{font-family:var(--disp);font-size:clamp(30px,7vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1;color:#fff}
+  .foot-mast em{font-style:normal;background:linear-gradient(120deg,#B9A4FF,#FFB3C8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .foot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:clamp(22px,3.4vw,34px)}
+  .foot h4{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+  .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
+  .foot ul a{color:rgba(255,255,255,.86);transition:color .3s var(--ease)}
+  .foot ul a:hover{color:#fff}
+  .say{display:grid;gap:8px;max-width:280px}
+  .say input,.say textarea{
+    width:100%;font-family:var(--sans);font-size:14px;padding:11px 14px;border-radius:14px;
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;
+    transition:border-color .3s var(--ease),background .3s var(--ease);
+  }
+  .say input::placeholder,.say textarea::placeholder{color:rgba(255,255,255,.42)}
+  .say input:focus,.say textarea:focus{outline:none;border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.14)}
+  .say textarea{resize:vertical;min-height:64px}
+  .say button{margin-top:2px}
+  .say .note{display:none;font-size:12.5px;color:#FFE7A8;line-height:1.4}
+  .legal{margin-top:clamp(24px,4vw,40px);padding:16px 0 22px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:rgba(255,255,255,.45)}
+
+  .sec,.close{scroll-margin-top:92px}
+
+  /* ---------- motion ---------- */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--d,0ms)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .marquee-track{animation:none}
+    *{transition-duration:.01ms !important}
+  }
 
   /* ---------- desktop ---------- */
-  @media(min-width:860px){
-    body{font-size:18px}
-    .wrap{padding:0 44px}
-    .hero{padding-top:44px}
-    .spec{margin-bottom:30px}
-    .mast{font-size:clamp(88px,10.6vw,148px)}
-    .tagline{font-size:30px;margin-top:22px}
-    .hero p.lede{font-size:19px;margin-top:26px}
-    .hero .cta-row{margin-top:30px}
-    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}
-    .stamp{position:absolute;right:44px;top:0}
-    .contents{padding-top:64px}
-    .contents ol{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
-    .contents li:nth-child(1){grid-column:1}
-    .sec{padding-top:78px}
-    .sec-head{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;margin-bottom:30px}
-    .sec-head .num{font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.18em;margin:6px 0 0}
-    .sec-head h2{font-size:clamp(40px,4.6vw,64px)}
-    .sec-head .sub{grid-column:2;margin-top:16px}
-    .slips{grid-template-columns:1fr 1fr;gap:28px}
-    .slip{padding:26px 24px 24px 30px}
-    .founder{grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
-    .founder-copy h2{font-size:clamp(36px,4vw,54px)}
-    .stop{grid-template-columns:150px 1fr;gap:26px;padding:22px 0 24px;border-bottom:1px solid rgba(28,37,87,.22)}
-    .stop .when{padding-top:6px}
-    .stop h3{font-size:clamp(22px,2.4vw,30px);margin-top:0}
-    .sticker-sheet{grid-template-columns:repeat(5,1fr);gap:18px;padding:26px}
-    .sticker-sheet .st{min-height:92px}
-    .qa summary{font-size:clamp(18px,2vw,24px);padding:20px 0}
-    .qa .a{padding-left:34px;font-size:17px}
-    .close{padding:70px 0 62px}
-    .foot-grid{grid-template-columns:repeat(4,1fr);gap:32px}
+  @media(min-width:760px){
+    .ways{grid-template-columns:1fr 1fr}
+    .logos{grid-template-columns:repeat(3,1fr)}
+    .contents ol{grid-template-columns:1fr 1fr;column-gap:10px}
+  }
+  @media(min-width:900px){
+    body{font-size:17.5px}
+    .bar{padding-top:14px}
+    .nav{display:flex}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,4vw,56px);align-items:center}
+    .hero h1{font-size:clamp(56px,6.6vw,92px)}
+    .hero .lede{margin-top:0}
+    .founder{grid-template-columns:.82fr 1.18fr;gap:clamp(24px,3.4vw,44px);align-items:start}
+    .foot-grid{grid-template-columns:1.3fr 1fr 1.2fr 1fr;gap:30px}
+    .logos{grid-template-columns:repeat(5,1fr)}
+    .contents ol{grid-template-columns:1fr 1fr}
   }
 </style>
 </head>
-<body>
+<body id="top">
 
-<!-- ===== top bar ===== -->
 <header class="bar">
-  <div class="wrap bar-in">
-    <a class="brand" href="#top">
-      <img src="dfl-logo.svg" alt="Dear Future Luminary">
-      <b>Dear Future Luminary</b>
-    </a>
-    <a class="btn" href="#join">Join</a>
+  <div class="wrap">
+    <div class="bar-in">
+      <a class="brand" href="#top">
+        <img src="dfl-logo.svg" alt="Dear Future Luminary">
+        <b>Dear Future Luminary</b>
+      </a>
+      <nav class="nav">
+        <a href="#what">What this is</a>
+        <a href="#four">Four ways in</a>
+        <a href="#malak">Malak</a>
+        <a href="#receipts">Receipts</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <a class="btn sm" href="#join">Join</a>
+    </div>
   </div>
 </header>
 
 <!-- ===== hero ===== -->
-<section class="hero" id="top">
+<section class="hero">
   <div class="wrap">
-    <div class="spec mono">
-      <span><i class="dot"></i>Egypt</span>
-      <span>Free, always</span>
-      <span>500+ opportunities</span>
-      <span>No sponsors</span>
-    </div>
-    <div class="hero-grid">
-      <div>
-        <h1 class="mast">
-          <span class="ln">Dear</span>
-          <span class="ln">Future</span>
-          <span class="ln"><em>Luminary</em></span>
-        </h1>
-        <p class="tagline">for the future that&rsquo;s <u>watching</u></p>
-      </div>
-      <div>
-        <span class="stamp">100% free &middot; no catch, ever</span>
-        <p class="lede">I&rsquo;m Malak. I collect the scholarships, fellowships and competitions that are actually open to students like us, and I give them away for free. No course to buy. No forty minute video before the actual link.</p>
-        <div class="cta-row">
-          <a class="btn big" href="#four">Show me something to apply to</a>
-          <a class="btn ghost big" href="#what">Why I do this</a>
+    <div class="hero-panel">
+      <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
+      <div class="hero-inner">
+        <div class="chips">
+          <span class="chip"><i></i>Egypt</span>
+          <span class="chip">Free, always</span>
+          <span class="chip">500+ opportunities</span>
+          <span class="chip">No sponsors</span>
+        </div>
+        <div class="hero-grid">
+          <div class="rv">
+            <h1>Dear Future<br><span class="grad">Luminary</span></h1>
+            <p class="tagline">for the future that&rsquo;s <u>watching</u></p>
+          </div>
+          <div class="rv" style="--d:120ms">
+            <p class="lede">I&rsquo;m Malak. I collect the scholarships, fellowships and competitions that are actually open to students like us, and I give them away for free. No course to buy. No forty minute video before the actual link.</p>
+            <div class="cta-row">
+              <a class="btn" href="#four">Show me something to apply to</a>
+              <a class="btn ghost" href="#what">Why I do this</a>
+            </div>
+          </div>
+        </div>
+        <div class="stats rv" style="--d:200ms">
+          <div><b>500+</b><span>Opportunities curated</span></div>
+          <div><b>100+</b><span>Students guided</span></div>
+          <div><b>5+</b><span>Countries reached</span></div>
         </div>
       </div>
-    </div>
-    <div class="ledger">
-      <div><b>500+</b><span class="mono">Opportunities curated</span></div>
-      <div><b>100+</b><span class="mono">Students guided</span></div>
-      <div><b>5+</b><span class="mono">Countries reached</span></div>
     </div>
   </div>
 </section>
@@ -280,8 +379,11 @@
 <!-- ===== contents ===== -->
 <section class="contents">
   <div class="wrap">
-    <p class="mono" style="margin:0"><i class="dot"></i>In this issue</p>
-    <ol>
+    <div class="head">
+      <p class="label">In this issue</p>
+      <p class="label">Six things, in order</p>
+    </div>
+    <ol class="rv">
       <li><a href="#what"><span class="n">01</span><span class="t">What this is</span><span class="arr">&rarr;</span></a></li>
       <li><a href="#four"><span class="n">02</span><span class="t">Four ways in</span><span class="arr">&rarr;</span></a></li>
       <li><a href="#malak"><span class="n">03</span><span class="t">The person behind it</span><span class="arr">&rarr;</span></a></li>
@@ -295,22 +397,17 @@
 <!-- ===== 01 what this is ===== -->
 <section class="sec" id="what">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num"><i>01</i> / What this is</span>
-      <div>
-        <h2>I found my first one<br>by <em>accident.</em></h2>
-        <p class="sub">Someone dropped a link in a group chat two days before the deadline. I wrote the essay at 1am, sent it, and somehow got in. That was the day I found out how much of this is just being in the right chat at the right time.</p>
-      </div>
+    <div class="sec-head rv">
+      <span class="kicker"><b>01</b><span>What this is</span></span>
+      <h2>I found my first one by <span class="grad">accident.</span></h2>
+      <p class="sub">Someone dropped a link in a group chat two days before the deadline. I wrote the essay at 1am, sent it, and somehow got in. That was the day I found out how much of this is just being in the right chat at the right time.</p>
     </div>
-    <hr class="sec-rule">
-    <div class="founder" style="grid-template-columns:1fr">
-      <div class="founder-copy" style="max-width:44em">
-        <p>So now I do the being-in-the-chat part for you. Every week I read the newsletters, the forums and the pages nobody checks, and I send out the ones worth your evening. Free, and staying free.</p>
-        <p><strong>Two rules:</strong> I don&rsquo;t send anything I wouldn&rsquo;t apply to myself, and it has to be fully funded or merit based. If attending costs money, it doesn&rsquo;t go in.</p>
-        <p class="tagline" style="font-size:clamp(20px,5vw,30px);margin-top:22px">&ldquo;Half of getting in is finding out in time.&rdquo;</p>
-        <p class="mono" style="margin-top:10px">Malak, founder</p>
-        <p class="mono" style="margin-top:22px;padding-top:14px;border-top:2px solid var(--navy)">no fees. no paid tier. no &ldquo;full list for nine dollars&rdquo;.</p>
-      </div>
+    <div class="founder-copy rv" style="--d:80ms">
+      <p>So now I do the being-in-the-chat part for you. Every week I read the newsletters, the forums and the pages nobody checks, and I send out the ones worth your evening. Free, and staying free.</p>
+      <p><strong>Two rules:</strong> I don&rsquo;t send anything I wouldn&rsquo;t apply to myself, and it has to be fully funded or merit based. If attending costs money, it doesn&rsquo;t go in.</p>
+      <p class="quote">&ldquo;Half of getting in is finding out in time.&rdquo;</p>
+      <p class="sig">Malak, founder</p>
+      <p class="norules">No fees. No paid tier. No &ldquo;full list for nine dollars&rdquo;.</p>
     </div>
   </div>
 </section>
@@ -318,68 +415,65 @@
 <!-- ===== 02 four ways in ===== -->
 <section class="sec" id="four">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num"><i>02</i> / Four ways in</span>
-      <div>
-        <h2>Start wherever you<br><em>actually</em> are.</h2>
-        <p class="sub">You don&rsquo;t need a five year plan. You need one thing to do this week.</p>
-      </div>
+    <div class="sec-head rv">
+      <span class="kicker"><b>02</b><span>Four ways in</span></span>
+      <h2>Start wherever you <span class="grad">actually</span> are.</h2>
+      <p class="sub">You don&rsquo;t need a five year plan. You need one thing to do this week.</p>
     </div>
-    <div class="slips">
-      <article class="slip">
-        <span class="rail"></span><span class="idx">01</span><span class="tape"></span>
-        <span class="k mono">Personal growth</span>
+    <div class="ways">
+      <article class="card rv">
+        <span class="big">01</span>
+        <span class="k"><i></i>Personal growth</span>
         <h3>Get good at something nobody grades you on.</h3>
         <p>Speaking up in a room, running a team, getting told no and coming back anyway. Slower than a certificate, worth considerably more.</p>
       </article>
-      <article class="slip">
-        <span class="rail"></span><span class="idx">02</span>
-        <span class="k mono">Global opportunities</span>
+      <article class="card rv" style="--d:90ms">
+        <span class="big">02</span>
+        <span class="k"><i></i>Global opportunities</span>
         <h3>The world is bigger than your classroom.</h3>
         <p>Summer programs, scholarships, research placements, competitions abroad. All in one place, so you spend your evenings applying instead of searching.</p>
       </article>
-      <article class="slip">
-        <span class="rail"></span><span class="idx">03</span>
-        <span class="k mono">Clear roadmaps</span>
+      <article class="card rv" style="--d:180ms">
+        <span class="big">03</span>
+        <span class="k"><i></i>Clear roadmaps</span>
         <h3>Okay, but where do I start?</h3>
         <p>What to do this week, what to do next year, and what actually matters on the form. In order. In plain English, not in a PDF written by a committee.</p>
       </article>
-      <article class="slip">
-        <span class="rail"></span><span class="idx">04</span>
-        <span class="k mono">Profile building</span>
+      <article class="card rv" style="--d:270ms">
+        <span class="big">04</span>
+        <span class="k"><i></i>Profile building</span>
         <h3>Give your potential a paper trail.</h3>
         <p>How to write about what you&rsquo;ve done without sounding like a LinkedIn post, so the right person can see it and believe it.</p>
       </article>
     </div>
   </div>
 </section>
-
 <!-- ===== 03 malak ===== -->
 <section class="sec" id="malak">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num"><i>03</i> / The person behind it</span>
-      <div><h2>Hi, I&rsquo;m <em>Malak.</em></h2></div>
+    <div class="sec-head rv">
+      <span class="kicker"><b>03</b><span>The person behind it</span></span>
+      <h2>Hi, I&rsquo;m <span class="grad">Malak.</span></h2>
     </div>
     <div class="founder">
-      <div>
+      <div class="rv">
         <figure class="portrait">
           <img src="founder.jpg" alt="Malak Emad, founder of Dear Future Luminary">
-          <figcaption class="mono"><span>Malak Emad</span><span>Alexandria, EG</span></figcaption>
+          <figcaption><span>Malak Emad</span><span>Alexandria, EG</span></figcaption>
         </figure>
-        <div class="facts mono">
+        <div class="facts">
           <div><span>Sponsors</span><span>None</span></div>
           <div><span>Curated</span><span>500+ opportunities</span></div>
           <div><span>Cost</span><span>Free, always</span></div>
         </div>
       </div>
-      <div class="founder-copy">
+      <div class="founder-copy rv" style="--d:100ms">
         <p>19, engineering student, 15 projects deep.</p>
         <p>I have applied to things I had no business applying to. Some said yes. Most said no.</p>
         <p>The nos taught me more, honestly. They also taught me that none of this is mysterious. It&rsquo;s just badly explained, usually in a PDF that opens wrong on your phone.</p>
         <p>Before any of this I built a temperature-controlled irrigation system out of sensors and stubbornness, and a website called Culture Odyssey with a team of young developers and designers scattered across the world. Dear Future Luminary is the first thing I&rsquo;ve made that other people actually use.</p>
         <p>It isn&rsquo;t a startup. No funding, no team, no plan to scale anything. It&rsquo;s me, a spreadsheet that has seen things, and a refusal to let another deadline pass quietly.</p>
-        <p class="mono" style="margin-top:20px;padding-top:12px;border-top:2px solid var(--navy)">Malak Emad, founder</p>
+        <p class="sig">Malak Emad, founder</p>
       </div>
     </div>
   </div>
@@ -388,33 +482,36 @@
 <!-- ===== 04 receipts ===== -->
 <section class="sec" id="receipts">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num"><i>04</i> / Receipts</span>
-      <div>
-        <h2>Two years of this,<br><em>roughly in order.</em></h2>
-        <p class="sub">No press release, no launch party. Just the thing getting a little less small every year.</p>
-      </div>
+    <div class="sec-head rv">
+      <span class="kicker"><b>04</b><span>Receipts</span></span>
+      <h2>Two years of this, <span class="grad">roughly in order.</span></h2>
+      <p class="sub">No press release, no launch party. Just the thing getting a little less small every year.</p>
     </div>
     <div class="timeline">
-      <article class="stop">
+      <article class="stop rv">
         <div class="when">2023 to 2024</div>
-        <div><h3>Taught a plant to water itself.</h3><p>Temperature and soil humidity sensors, automatic irrigation. The first time I made something work outside a notebook, which is a very different skill from passing an exam.</p></div>
+        <h3>Taught a plant to water itself.</h3>
+        <p>Temperature and soil humidity sensors, automatic irrigation. The first time I made something work outside a notebook, which is a very different skill from passing an exam.</p>
       </article>
-      <article class="stop">
+      <article class="stop rv" style="--d:70ms">
         <div class="when">Feb 2024 to Nov 2025</div>
-        <div><h3>50+ students on one call.</h3><p>The Summer Programs and Personal Profile Mentorship Series. I designed it and ran the sessions: which programs are worth your summer, how to build a profile, and how to write about yourself without lying.</p></div>
+        <h3>50+ students on one call.</h3>
+        <p>The Summer Programs and Personal Profile Mentorship Series. I designed it and ran the sessions: which programs are worth your summer, how to build a profile, and how to write about yourself without lying.</p>
       </article>
-      <article class="stop">
+      <article class="stop rv" style="--d:140ms">
         <div class="when">May 2024</div>
-        <div><h3>Dear Future Luminary, day one.</h3><p>A youth-led thing with one job: get fully funded, merit-based opportunities to students who would otherwise never hear about them. I did the vision, the branding, the site and the first lists.</p></div>
+        <h3>Dear Future Luminary, day one.</h3>
+        <p>A youth-led thing with one job: get fully funded, merit-based opportunities to students who would otherwise never hear about them. I did the vision, the branding, the site and the first lists.</p>
       </article>
-      <article class="stop">
+      <article class="stop rv" style="--d:210ms">
         <div class="when">Now</div>
-        <div><h3>500+ opportunities, 100+ students.</h3><p>Five countries and counting. Same spreadsheet energy, considerably better website.</p></div>
+        <h3>500+ opportunities, 100+ students.</h3>
+        <p>Five countries and counting. Same spreadsheet energy, considerably better website.</p>
       </article>
-      <article class="stop">
+      <article class="stop rv" style="--d:280ms">
         <div class="when">Next</div>
-        <div><h3>Still free. Still one person.</h3><p>No sponsors, no affiliate links, no paid placements. If something is on this list it&rsquo;s because it&rsquo;s worth your evening, not because somebody paid for the space.</p></div>
+        <h3>Still free. Still one person.</h3>
+        <p>No sponsors, no affiliate links, no paid placements. If something is on this list it&rsquo;s because it&rsquo;s worth your evening, not because somebody paid for the space.</p>
       </article>
     </div>
   </div>
@@ -423,58 +520,55 @@
 <!-- ===== 05 logos ===== -->
 <section class="sec" id="logos">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num"><i>05</i> / The ones that said yes</span>
-      <div>
-        <h2>Receipts, but with <em>logos.</em></h2>
-        <p class="sub">These aren&rsquo;t links I collected. These are programs I applied to and got into, and what I actually did once I was in.</p>
-      </div>
+    <div class="sec-head rv">
+      <span class="kicker"><b>05</b><span>The ones that said yes</span></span>
+      <h2>Receipts, but with <span class="grad">logos.</span></h2>
+      <p class="sub">These aren&rsquo;t links I collected. These are programs I applied to and got into, and what I actually did once I was in.</p>
     </div>
-    <div class="sticker-sheet">
-      <div class="st"><img src="images/logos/afs.png" alt="AFS Global STEM Program" loading="lazy"></div>
-      <div class="st"><img src="images/logos/climate_olympiad.png" alt="Climate Science Olympiad" loading="lazy"></div>
-      <div class="st"><img src="images/logos/stanford_code_in_place.png" alt="Stanford University" loading="lazy"></div>
-      <div class="st"><img src="images/logos/international_house.png" alt="International House Cairo" loading="lazy"></div>
-      <div class="st"><img src="images/logos/kode_with_klossy.png" alt="Kode With Klossy" loading="lazy"></div>
-      <div class="st"><img src="images/logos/unicef.png" alt="UNICEF" loading="lazy"></div>
-      <div class="st"><img src="images/logos/nyas.png" alt="The New York Academy of Sciences" loading="lazy"></div>
-      <div class="st"><img src="images/logos/ioy.png" alt="International Organization of Youth" loading="lazy"></div>
-      <div class="st"><img src="images/logos/soliya.png" alt="Soliya" loading="lazy"></div>
-      <div class="st"><img src="images/logos/girls_who_code.png" alt="Girls Who Code" loading="lazy"></div>
+    <div class="logos rv">
+      <div class="logo"><img src="images/logos/afs.png" alt="AFS Global STEM Program" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/climate_olympiad.png" alt="Climate Science Olympiad" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/stanford_code_in_place.png" alt="Stanford University" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/international_house.png" alt="International House Cairo" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/kode_with_klossy.png" alt="Kode With Klossy" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/unicef.png" alt="UNICEF" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/nyas.png" alt="The New York Academy of Sciences" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/ioy.png" alt="International Organization of Youth" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/soliya.png" alt="Soliya" loading="lazy"></div>
+      <div class="logo"><img src="images/logos/girls_who_code.png" alt="Girls Who Code" loading="lazy"></div>
     </div>
-    <p class="sheet-note mono">Every logo is a program I was in, not a partner I borrowed.</p>
+    <p class="sheet-note rv">Every logo is a program I was in, not a partner I borrowed.</p>
   </div>
 </section>
-
 <!-- ===== 06 faq ===== -->
 <section class="sec" id="faq">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="num"><i>06</i> / Questions</span>
-      <div><h2>Ask <em>away.</em></h2></div>
+    <div class="sec-head rv">
+      <span class="kicker"><b>06</b><span>Questions</span></span>
+      <h2>Ask <span class="grad">away.</span></h2>
     </div>
     <div class="faq">
-      <details class="qa" open>
+      <details class="qa rv" open>
         <summary><span class="mk">+</span><span>What even is Dear Future Luminary?</span></summary>
         <div class="a">A list of opportunities for students, written by a student, plus the honest version of how to go after them. Think of it as the older sibling who did all the searching and is now a little tired.</div>
       </details>
-      <details class="qa">
+      <details class="qa rv" style="--d:60ms">
         <summary><span class="mk">+</span><span>Who is it for?</span></summary>
         <div class="a">Students who are tired of finding out about a program eight days after applications closed. Any country, any major, any level of experience. Beginners very much included.</div>
       </details>
-      <details class="qa">
+      <details class="qa rv" style="--d:120ms">
         <summary><span class="mk">+</span><span>Is it actually free?</span></summary>
         <div class="a">Yes. No fees, no paid tier, no premium version, no &ldquo;full list for nine dollars&rdquo;. The only thing it costs you is the time it takes to actually apply.</div>
       </details>
-      <details class="qa">
+      <details class="qa rv" style="--d:180ms">
         <summary><span class="mk">+</span><span>I feel lost. Where do I start?</span></summary>
         <div class="a">Pick one of the four ways in and do the smallest version of it this week. Not the most impressive version. The smallest. Momentum is real, and planning is a very good way to avoid it.</div>
       </details>
-      <details class="qa">
+      <details class="qa rv" style="--d:240ms">
         <summary><span class="mk">+</span><span>I&rsquo;m not extraordinary enough for these.</span></summary>
         <div class="a">Says who? Most people you admire started with no awards, no connections and a mildly embarrassing first attempt. Apply. Worst case you learn exactly what they wanted, which is information you don&rsquo;t currently have.</div>
       </details>
-      <details class="qa">
+      <details class="qa rv" style="--d:300ms">
         <summary><span class="mk">+</span><span>Can I suggest an opportunity?</span></summary>
         <div class="a">Please do. Send it to <a href="mailto:dear.future.luminary@gmail.com">dear.future.luminary@gmail.com</a> or message the Instagram. This was never meant to be a one person thing, and honestly I could use the help.</div>
       </details>
@@ -485,84 +579,97 @@
 <!-- ===== closing ===== -->
 <section class="close" id="join">
   <div class="wrap">
-    <h2>Ready to figure out<br>what&rsquo;s <u>next?</u></h2>
-    <p>Whatever brought you here, I&rsquo;m glad you&rsquo;re here. Start with one thing this week. That&rsquo;s genuinely all it takes to stop being the person who finds out too late.</p>
-    <div class="cta-row">
-      <a class="btn big" href="https://forms.gle/1uFr976gMZqtJHcw7" target="_blank" rel="noopener">Join the team</a>
-      <a class="btn ghost big" href="https://forms.gle/pLqpSodiuMmB36Ei8" target="_blank" rel="noopener">Become a contributor</a>
+    <div class="close-panel rv">
+      <h2>Ready to figure out what&rsquo;s <u>next?</u></h2>
+      <p>Whatever brought you here, I&rsquo;m glad you&rsquo;re here. Start with one thing this week. That&rsquo;s genuinely all it takes to stop being the person who finds out too late.</p>
+      <div class="cta-row">
+        <a class="btn sun" href="https://forms.gle/1uFr976gMZqtJHcw7" target="_blank" rel="noopener">Join the team</a>
+        <a class="btn ghost" href="https://forms.gle/pLqpSodiuMmB36Ei8" target="_blank" rel="noopener">Become a contributor</a>
+      </div>
+      <p class="mail">Or write to <a href="mailto:dear.future.luminary@gmail.com">dear.future.luminary@gmail.com</a></p>
     </div>
-    <p class="mono mail">Or write to <a href="mailto:dear.future.luminary@gmail.com">dear.future.luminary@gmail.com</a></p>
   </div>
 </section>
 
 <!-- ===== footer ===== -->
 <footer class="foot">
-  <div class="wrap">
-    <div class="foot-mast">Dear<br>Future<br><em>Luminary</em></div>
-    <div class="foot-grid">
-      <div>
-        <h4>Sections</h4>
-        <ul>
-          <li><a href="#what">What this is</a></li>
-          <li><a href="#four">Four ways in</a></li>
-          <li><a href="#malak">Malak</a></li>
-          <li><a href="#receipts">Receipts</a></li>
-          <li><a href="#faq">Questions</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Elsewhere</h4>
-        <ul>
-          <li><a href="https://www.instagram.com/dear.future.luminary/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.youtube.com/@malak_luminary" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="mailto:dear.future.luminary@gmail.com">Email</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Say something</h4>
-        <form class="say" id="say" style="display:grid;gap:8px;max-width:260px">
-          <input type="email" name="email" required placeholder="Your email" aria-label="Your email" style="font-family:var(--mono);font-size:12px;padding:10px;border:2px solid var(--paper);background:transparent;color:var(--paper)">
-          <textarea name="message" required rows="2" placeholder="Your message" aria-label="Your message" style="font-family:var(--mono);font-size:12px;padding:10px;border:2px solid var(--paper);background:transparent;color:var(--paper);resize:vertical"></textarea>
-          <button class="btn" type="submit" style="background:var(--yellow);color:var(--navy);border-color:var(--paper);box-shadow:4px 4px 0 var(--purple)">Send</button>
-          <span class="mono say-ok" style="display:none;color:var(--yellow)">Sent. I&rsquo;ll write back.</span>
-          <span class="mono say-err" style="display:none;color:var(--yellow)">Didn&rsquo;t go through. Email dear.future.luminary@gmail.com instead.</span>
-        </form>
-      </div>
-      <div>
-        <h4>Small print</h4>
-        <ul>
-          <li>&copy; 2026 Dear Future Luminary</li>
-          <li>Supporting SDGs 4, 8, 10 and 17</li>
-          <li>Built in Egypt</li>
-        </ul>
-      </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b></b>Free, always</span><span><b></b>No sponsors</span><span><b></b>No affiliate links</span><span><b></b>500+ opportunities curated</span><span><b></b>Built in Egypt</span><span><b></b>Still no gatekeeping</span>
+      <span><b></b>Free, always</span><span><b></b>No sponsors</span><span><b></b>No affiliate links</span><span><b></b>500+ opportunities curated</span><span><b></b>Built in Egypt</span><span><b></b>Still no gatekeeping</span>
     </div>
-    <div class="legal mono"><span>Free, always</span><span>No sponsors</span><span>No affiliate links</span></div>
   </div>
-  <div class="ticker">
-    <div class="ticker-track">
-      <span>Free, always</span><span>&#9670;</span><span>Still no gatekeeping</span><span>&#9670;</span><span>500+ opportunities curated</span><span>&#9670;</span><span>Built in Egypt</span><span>&#9670;</span>
-      <span>Free, always</span><span>&#9670;</span><span>Still no gatekeeping</span><span>&#9670;</span><span>500+ opportunities curated</span><span>&#9670;</span><span>Built in Egypt</span><span>&#9670;</span>
+  <div class="foot-body">
+    <div class="wrap">
+      <p class="foot-mast">Dear Future <em>Luminary</em></p>
+      <div class="foot-grid">
+        <div>
+          <h4>Sections</h4>
+          <ul>
+            <li><a href="#what">What this is</a></li>
+            <li><a href="#four">Four ways in</a></li>
+            <li><a href="#malak">Malak</a></li>
+            <li><a href="#receipts">Receipts</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/dear.future.luminary/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@malak_luminary" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="mailto:dear.future.luminary@gmail.com">Email</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Say something</h4>
+          <form class="say" id="say">
+            <input type="email" name="email" required placeholder="Your email" aria-label="Your email">
+            <textarea name="message" required placeholder="Your message" aria-label="Your message"></textarea>
+            <button class="btn sun" type="submit">Send</button>
+            <span class="note ok">Sent. I&rsquo;ll write back.</span>
+            <span class="note err">Didn&rsquo;t go through. Email dear.future.luminary@gmail.com instead.</span>
+          </form>
+        </div>
+        <div>
+          <h4>Small print</h4>
+          <ul>
+            <li>&copy; 2026 Dear Future Luminary</li>
+            <li>Supporting SDGs 4, 8, 10 and 17</li>
+            <li>Built in Egypt</li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal"><span>Free, always</span><span>No sponsors</span><span>No affiliate links</span></div>
     </div>
   </div>
 </footer>
 
 <script>
-  (function(){
-    var f=document.getElementById('say');
-    if(!f) return;
-    f.addEventListener('submit', function(e){
+  document.documentElement.classList.add('js');
+  var bar=document.querySelector('.bar');
+  var onScroll=function(){ if(window.scrollY>6) bar.classList.add('stuck'); else bar.classList.remove('stuck'); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var f=document.getElementById('say');
+  if(f){
+    f.addEventListener('submit',function(e){
       e.preventDefault();
-      var btn=f.querySelector('button'), ok=f.querySelector('.say-ok'), err=f.querySelector('.say-err');
+      var btn=f.querySelector('button'), ok=f.querySelector('.ok'), err=f.querySelector('.err');
       btn.disabled=true; err.style.display='none';
       fetch('https://formspree.io/f/xqaqankn',{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({
-          email:f.email.value,
-          message:f.message.value,
-          _subject:'Message from the Dear Future Luminary site'
-        })
+        body:JSON.stringify({email:f.email.value,message:f.message.value,_subject:'Message from the Dear Future Luminary site'})
       }).then(function(r){
         if(!r.ok) throw new Error('bad status '+r.status);
         f.querySelectorAll('input,textarea,button').forEach(function(el){el.style.display='none';});
@@ -572,7 +679,7 @@
         btn.disabled=false;
       });
     });
-  })();
+  }
 </script>
 </body>
 </html>
