@@ -262,6 +262,58 @@
   .sheet[data-open="true"] .join{transition-delay:.24s}
   .sheet[data-open="true"] .mail{transition-delay:.3s}
 
+  /* ---------- floating nav ---------- */
+  .bar{top:0;border:2px solid transparent;border-bottom:1px solid var(--rule);transition:top .5s cubic-bezier(.2,.85,.2,1),margin .5s cubic-bezier(.2,.85,.2,1),border-radius .5s ease,box-shadow .45s ease,background .3s ease,border-color .4s ease}
+  .bar.float{top:14px;margin:0 clamp(10px,2vw,20px);border-radius:999px;border-color:var(--ink);background:rgba(251,250,248,.97);box-shadow:0 20px 44px -28px rgba(21,38,92,.7)}
+  .bar.float .bar-in{height:56px}
+  .bar.float .nav a{padding:2px 0}
+
+  /* ---------- receipts timeline ---------- */
+  .receipts{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+  .receipts::after{content:"";position:absolute;right:-16%;top:-22%;width:56vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(164,136,244,.2),transparent 66%);pointer-events:none}
+  .receipts .sec-head p{color:rgba(251,250,248,.72)}
+  .receipts h2 em{color:var(--gold)}
+  .tl{position:relative;margin-top:clamp(30px,5vw,54px)}
+  .tl-line{position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:rgba(251,250,248,.16)}
+  .tl-fill{position:absolute;left:11px;top:8px;width:2px;height:0;background:linear-gradient(180deg,var(--gold),var(--violet))}
+  .tl-item{position:relative;padding:0 0 clamp(28px,4vw,40px) 46px}
+  .tl-item .dot2{position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:2px solid rgba(251,250,248,.3);display:grid;place-items:center;transition:background .4s ease,border-color .4s ease,transform .4s ease}
+  .tl-item .dot2 i{width:6px;height:6px;border-radius:50%;background:rgba(251,250,248,.45);transition:background .4s ease}
+  .tl-item.in .dot2{border-color:var(--gold);background:var(--gold);transform:scale(1.06)}
+  .tl-item.in .dot2 i{background:var(--ink)}
+  .tl-item .when{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .tl-item h3{font-size:clamp(21px,3vw,30px);margin:8px 0 6px;max-width:28ch}
+  .tl-item p{max-width:52ch;color:rgba(251,250,248,.74)}
+  @media(min-width:900px){
+    .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2vw,30px);margin-top:64px}
+    .tl-line{left:6px;right:6px;top:11px;bottom:auto;width:auto;height:2px}
+    .tl-fill{left:6px;top:11px;width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--violet))}
+    .tl-item{padding:44px 0 0}
+    .tl-item .dot2{left:0;top:0}
+  }
+  .pledge{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.4vw,44px);line-height:1.16;max-width:24ch;margin:clamp(40px,6vw,72px) auto 0;text-align:center;color:var(--paper)}
+  .pledge b{color:var(--gold);font-weight:400}
+
+  /* ---------- accepted-into carousel ---------- */
+  .carousel{position:relative;overflow:hidden;--card-w:clamp(228px,24vw,296px);padding:8px 0}
+  .carousel::before,.carousel::after{content:"";position:absolute;top:0;bottom:0;width:clamp(18px,6vw,110px);z-index:2;pointer-events:none}
+  .carousel::before{left:0;background:linear-gradient(90deg,var(--paper),rgba(251,250,248,0))}
+  .carousel::after{right:0;background:linear-gradient(270deg,var(--paper),rgba(251,250,248,0))}
+  .row{display:flex;gap:14px;width:max-content;padding:12px 0;animation:slide 52s linear infinite}
+  .row.rev{animation-direction:reverse;animation-duration:64s}
+  .carousel:hover .row{animation-play-state:paused}
+  .pcard{width:var(--card-w);flex:none;border:2px solid var(--ink);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;min-height:196px;box-shadow:4px 4px 0 rgba(21,38,92,.13);transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease;background:#fff}
+  .pcard:hover{transform:translateY(-7px) rotate(-1.2deg);box-shadow:9px 12px 0 rgba(21,38,92,.16)}
+  .pcard .logo{height:46px;display:flex;align-items:center}
+  .pcard .logo img{max-height:46px;max-width:158px;object-fit:contain}
+  .pcard .mark{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1;color:var(--navy)}
+  .pcard h3{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.16;letter-spacing:-.01em;margin-top:auto}
+  .pcard .role{align-self:flex-start;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1.5px solid var(--ink);background:var(--gold);color:var(--ink)}
+  .pcard[data-tone="violet"]{background:#efe9ff}
+  .pcard[data-tone="gold"]{background:#fff7d9}
+  .pcard[data-tone="blue"]{background:#e8eefc}
+  .carousel-note{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(21,38,92,.5);margin-top:22px;text-align:center}
+
   :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
   html{scroll-behavior:smooth}
   section[id],footer{scroll-margin-top:78px}
@@ -279,6 +331,7 @@
       <a href="#what">What this is</a>
       <a href="#paths">Four ways in</a>
       <a href="#founder">Malak</a>
+      <a href="#receipts">Receipts</a>
       <a href="#faq">Questions</a>
       <a class="pill" href="#join">Join</a>
     </nav>
@@ -294,6 +347,7 @@
   <a class="big" href="#what" data-close>What this <em>is</em></a>
   <a class="big" href="#paths" data-close>Four ways <em>in</em></a>
   <a class="big" href="#founder" data-close>Malak</a>
+  <a class="big" href="#receipts" data-close>Receipts</a>
   <a class="big" href="#faq" data-close>Questions</a>
   <a class="join" href="#join" data-close>Join the movement</a>
   <a class="mail" href="mailto:dear.future.luminary@gmail.com">dear.future.luminary@gmail.com</a>
@@ -305,10 +359,10 @@
       <div class="hero-copy">
         <p class="eyebrow">For the future that's watching</p>
         <h1>Dear Future<br><em>Luminary</em></h1>
-        <p class="lede">Scholarships, summer programs and competitions, collected in one place by a student who got tired of finding out too late.</p>
+        <p class="lede">I'm Malak. I collect the scholarships, fellowships and competitions that are actually open to students like us, and I give them away for free. No course to buy. No forty minute video before the actual link.</p>
         <div class="hero-actions">
-          <a class="btn" href="#paths">Find something to apply to</a>
-          <a class="btn ghost" href="#founder">Why I built this</a>
+          <a class="btn" href="#paths">Show me something to apply to</a>
+          <a class="btn ghost" href="#founder">Why I do this</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -321,8 +375,8 @@
     </div>
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>500+ opportunities curated</span><span>100+ students guided</span><span>5+ countries</span><span>no gatekeeping</span><span>no paid tier</span>
-        <span>500+ opportunities curated</span><span>100+ students guided</span><span>5+ countries</span><span>no gatekeeping</span><span>no paid tier</span>
+        <span>500+ opportunities curated</span><span>100+ students guided</span><span>5+ countries</span><span>still free</span><span>still no gatekeeping</span>
+        <span>500+ opportunities curated</span><span>100+ students guided</span><span>5+ countries</span><span>still free</span><span>still no gatekeeping</span>
       </div>
     </div>
   </section>
@@ -331,15 +385,15 @@
     <div class="wrap">
       <div class="what-grid">
         <div class="reveal">
-          <p class="label" style="color:rgba(21,38,92,.55);margin-bottom:16px">What this is</p>
-          <h2 style="font-size:clamp(38px,7.2vw,84px);max-width:13ch">Nobody hands you <em>the map.</em></h2>
+          <p class="label" style="color:rgba(21,38,92,.55);margin-bottom:16px">What this actually is</p>
+          <h2 style="font-size:clamp(38px,7.2vw,84px);max-width:15ch">I found my first one <em>by accident.</em></h2>
           <div class="what-copy" style="margin-top:24px">
-            <p>I spent my first years refreshing five tabs at midnight, hoping something was still open. The opportunities exist. The information just never reaches the people who need it most.</p>
-            <p>So this is the shortcut I wish someone had sent me: what's out there, what it asks for, and how to actually go for it. No gatekeeping, no paid tiers, no "DM for details".</p>
+            <p>Someone dropped a link in a group chat two days before the deadline. I wrote the essay at 1am, sent it, and somehow got in. That was the day I found out how much of this is just being in the right chat at the right time.</p>
+            <p>So now I do the being-in-the-chat part for you. Every week I read the newsletters, the forums and the pages nobody checks, and I send out the ones worth your evening. Free, and staying free. My only rule is that I don't send anything I wouldn't apply to myself.</p>
           </div>
         </div>
         <blockquote class="pull reveal">
-          <p>“I genuinely needed this when I was younger.”</p>
+          <p>“Half of getting in is finding out in time.”</p>
           <cite>Malak, founder</cite>
         </blockquote>
       </div>
@@ -355,32 +409,32 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="label" style="color:rgba(21,38,92,.55)">Four ways in</p>
-        <h2>Start where you <em>actually</em> are.</h2>
-        <p>You don't have to pick a whole future today. Pick one of these and take the smallest real step.</p>
+        <h2>Start wherever you <em>actually</em> are.</h2>
+        <p>You don't need a five year plan. You need one thing to do this week.</p>
       </div>
 
       <a class="path reveal" href="#join">
         <span class="num">01</span>
-        <h3>Become someone you'd <em>look up to.</em></h3>
-        <div><p class="tag">Personal growth</p><p style="margin-top:8px">Speaking up in a room, running a team, hearing no and going again. The skills nobody grades you on and everybody notices.</p></div>
+        <h3>Get good at something nobody <em>grades you on.</em></h3>
+        <div><p class="tag">Personal growth</p><p style="margin-top:8px">Speaking up in a room, running a team, getting told no and coming back anyway. Slower than a certificate, worth considerably more.</p></div>
         <img class="dot" src="dfl-logo.svg" alt="">
       </a>
       <a class="path reveal" href="#join">
         <span class="num">02</span>
         <h3>The world is bigger than your <em>classroom.</em></h3>
-        <div><p class="tag">Global opportunities</p><p style="margin-top:8px">Summer programs, scholarships, research placements, competitions. Collected in one place so you spend less time searching and more time applying.</p></div>
+        <div><p class="tag">Global opportunities</p><p style="margin-top:8px">Summer programs, scholarships, research placements, competitions abroad. All in one place, so you spend your evenings applying instead of searching.</p></div>
         <img class="dot" src="dfl-logo.svg" alt="">
       </a>
       <a class="path reveal" href="#join">
         <span class="num">03</span>
-        <h3>Okay. Where do I <em>start?</em></h3>
-        <div><p class="tag">Clear roadmaps</p><p style="margin-top:8px">What to do this week, what to do next year, and what actually matters on an application. In order, in plain words.</p></div>
+        <h3>Okay, but where do I <em>start?</em></h3>
+        <div><p class="tag">Clear roadmaps</p><p style="margin-top:8px">What to do this week, what to do next year, and what actually matters on the form. In order. In plain English, not in a PDF written by a committee.</p></div>
         <img class="dot" src="dfl-logo.svg" alt="">
       </a>
       <a class="path reveal" href="#join">
         <span class="num">04</span>
         <h3>Give your potential a <em>paper trail.</em></h3>
-        <div><p class="tag">Profile building</p><p style="margin-top:8px">How to write about what you've done without inflating it, so the right people can actually see it.</p></div>
+        <div><p class="tag">Profile building</p><p style="margin-top:8px">How to write about what you've done without sounding like a LinkedIn post, so the right person can see it and believe it.</p></div>
         <img class="dot" src="dfl-logo.svg" alt="">
       </a>
     </div>
@@ -395,41 +449,56 @@
         <p class="label" style="margin-bottom:18px">The person behind it</p>
         <h2>Hi, I'm <em>Malak.</em></h2>
         <span class="hi">19, engineering student, 15 projects deep</span>
-        <p class="lead">I've searched, asked, applied and been rejected. Then I tried again.</p>
-        <p>Somewhere in there I noticed half my class was doing the same thing in the dark. They had the curiosity and the ambition. They just needed a better place to start.</p>
-        <p>This isn't a company with a growth plan. It's one student keeping a very organised list and handing it to you.</p>
+        <p class="lead">I have applied to things I had no business applying to. Some said yes. Most said no.</p>
+        <p>The nos taught me more, honestly. They also taught me that none of this is mysterious. It's just badly explained, usually in a PDF that opens wrong on your phone.</p>
+        <p>This isn't a startup. No funding, no team, no plan to scale anything. It's me, a spreadsheet that has seen things, and a refusal to let another deadline pass quietly.</p>
         <p class="sig">Malak Emad, founder</p>
       </div>
+    </div>
+  </section>
+
+  <section class="sec receipts" id="receipts">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="label" style="color:rgba(251,250,248,.6)">The receipts</p>
+        <h2>Two years of this, <em>roughly in order.</em></h2>
+        <p>No press release, no launch party. Just the thing getting a little less small every year.</p>
+      </div>
+      <div class="tl" id="tl">
+        <div class="tl-line" aria-hidden="true"></div>
+        <div class="tl-fill" id="tlFill" aria-hidden="true"></div>
+        <div class="tl-item reveal"><span class="dot2" aria-hidden="true"><i></i></span><p class="when">May 2024</p><h3>It started in a group chat.</h3><p>A list, a few friends, and a very strong opinion about how badly opportunities get advertised.</p></div>
+        <div class="tl-item reveal"><span class="dot2" aria-hidden="true"><i></i></span><p class="when">Then</p><h3>The list got out of hand.</h3><p>People I had never met started forwarding it to people I had never met. That was the point where it stopped being a favour.</p></div>
+        <div class="tl-item reveal"><span class="dot2" aria-hidden="true"><i></i></span><p class="when">Then</p><h3>100+ students guided.</h3><p>Essays read at midnight, forms checked line by line, and a genuinely unreasonable number of deadline reminders.</p></div>
+        <div class="tl-item reveal"><span class="dot2" aria-hidden="true"><i></i></span><p class="when">Now</p><h3>500+ opportunities, 5+ countries.</h3><p>Egypt first, then a few places I had to look up on a map. Same spreadsheet energy, slightly better website.</p></div>
+        <div class="tl-item reveal"><span class="dot2" aria-hidden="true"><i></i></span><p class="when">Next</p><h3>Still free. Still one person.</h3><p>No sponsors, no affiliate links, no paid placements. If something is on this list, it's because it's worth your evening.</p></div>
+      </div>
+      <p class="pledge reveal">Nothing here is for sale. <b>Not the list, not the advice, not a spot.</b></p>
     </div>
   </section>
 
   <section class="sec" id="programs">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="label" style="color:rgba(21,38,92,.55)">Programs worth knowing</p>
-        <h2>A few worth <em>applying to.</em></h2>
-        <p>Different countries, different levels of difficulty. All of them changed how someone I know thinks about what's possible.</p>
-      </div>
-      <div class="progs reveal">
-        <div><img src="client/public/images/logos/afs.png" alt="AFS Intercultural Programs" loading="lazy"></div>
-        <div><img src="client/public/images/logos/kode_with_klossy.png" alt="Kode With Klossy" loading="lazy"></div>
-        <div><img src="client/public/images/logos/stanford_code_in_place.png" alt="Stanford Code in Place" loading="lazy"></div>
-        <div><img src="client/public/images/logos/unicef.png" alt="UNICEF" loading="lazy"></div>
-        <div><img src="client/public/images/logos/soliya.png" alt="Soliya" loading="lazy"></div>
-        <div><img src="client/public/images/logos/nasa_space_apps.png" alt="NASA Space Apps Challenge" loading="lazy"></div>
-        <div><img src="client/public/images/logos/climate_olympiad.png" alt="Climate Science Olympiad" loading="lazy"></div>
-        <div><img src="client/public/images/logos/girls_who_code.png" alt="Girls Who Code" loading="lazy"></div>
+        <p class="label" style="color:rgba(21,38,92,.55)">Where I got in</p>
+        <h2>The ones that said <em>yes.</em></h2>
+        <p>These aren't links I collected. These are programs I applied to and got into, and what I actually did once I was in.</p>
       </div>
     </div>
+    <div class="carousel" id="carousel" aria-label="Programs Malak was accepted into">
+      <div class="row" data-row="a"></div>
+      <div class="row rev" data-row="b"></div>
+    </div>
+    <div class="wrap"><p class="carousel-note">It loops forever. Hover to hold it still.</p></div>
   </section>
 
   <section class="sec mission" id="why">
     <div class="wrap">
       <h2 class="reveal">The opportunities are out there. Finding them is <em>the plot twist.</em></h2>
       <div class="points">
-        <div class="point reveal"><span class="n">01</span><b>No gatekeeping.</b><p>Found something good? Send it in. Opportunities are not a limited resource and nobody's collecting them like trading cards.</p></div>
-        <div class="point reveal"><span class="n">02</span><b>No guesswork.</b><p>Deadlines, eligibility, what they actually want from you. Written plainly, so you don't have to email and ask.</p></div>
-        <div class="point reveal"><span class="n">03</span><b>No counting yourself out.</b><p>Most people you admire started with zero awards and a lot of nerve. Apply anyway.</p></div>
+        <div class="point reveal"><span class="n">01</span><b>No gatekeeping.</b><p>Found something good? Send it my way. Opportunities are not a limited resource and nobody is out here collecting them like Pokémon cards.</p></div>
+        <div class="point reveal"><span class="n">02</span><b>No guesswork.</b><p>Deadlines, eligibility, what they actually want from you. In plain words, so you don't have to email a stranger and hope.</p></div>
+        <div class="point reveal"><span class="n">03</span><b>No counting yourself out.</b><p>Everyone you admire started with nothing but nerve and a bad first draft. Apply anyway. The worst outcome is a no, which you already have.</p></div>
       </div>
     </div>
   </section>
@@ -440,19 +509,19 @@
         <p class="label" style="color:rgba(21,38,92,.55)">Questions</p>
         <h2>Ask <em>away.</em></h2>
       </div>
-      <details class="reveal"><summary>What even is Dear Future Luminary?</summary><p>A curated list of opportunities for students, plus the honest explanation of how to go after them. Think of it as the older sibling who already did the searching.</p></details>
-      <details class="reveal"><summary>Who is it for?</summary><p>Students who are tired of finding out about a program a week after applications closed. Any country, any major, any level of experience.</p></details>
-      <details class="reveal"><summary>Is it actually free?</summary><p>Yes. No fees, no paid tier, no premium version. The only thing it costs is the time it takes to apply.</p></details>
-      <details class="reveal"><summary>I feel lost. Where do I start?</summary><p>Pick one of the four ways in and do the smallest version of it this week. Momentum beats planning.</p></details>
-      <details class="reveal"><summary>I'm not extraordinary enough for these opportunities.</summary><p>Says who? Most people you admire started with no awards and no connections. Apply, and at worst you learn exactly what they want next time.</p></details>
-      <details class="reveal"><summary>Can I suggest an opportunity?</summary><p>Please. Send it to <a href="mailto:dear.future.luminary@gmail.com">dear.future.luminary@gmail.com</a> or message the Instagram. This was never meant to be a one-person thing.</p></details>
+      <details class="reveal"><summary>What even is Dear Future Luminary?</summary><p>A list of opportunities for students, written by a student, plus the honest version of how to go after them. Think of it as the older sibling who did all the searching and is now a little tired.</p></details>
+      <details class="reveal"><summary>Who is it for?</summary><p>Students who are tired of finding out about a program eight days after applications closed. Any country, any major, any level of experience. Beginners very much included.</p></details>
+      <details class="reveal"><summary>Is it actually free?</summary><p>Yes. No fees, no paid tier, no premium version, no "full list for nine dollars". The only thing it costs you is the time it takes to actually apply.</p></details>
+      <details class="reveal"><summary>I feel lost. Where do I start?</summary><p>Pick one of the four ways in and do the smallest version of it this week. Not the most impressive version. The smallest. Momentum is real, and planning is a very good way to avoid it.</p></details>
+      <details class="reveal"><summary>I'm not extraordinary enough for these.</summary><p>Says who? Most people you admire started with no awards, no connections and a mildly embarrassing first attempt. Apply. Worst case you learn exactly what they wanted, which is information you don't currently have.</p></details>
+      <details class="reveal"><summary>Can I suggest an opportunity?</summary><p>Please do. Send it to <a href="mailto:dear.future.luminary@gmail.com">dear.future.luminary@gmail.com</a> or message the Instagram. This was never meant to be a one person thing, and honestly I could use the help.</p></details>
     </div>
   </section>
 
   <section class="sec join" id="join">
     <div class="wrap">
       <h2 class="reveal">Ready to figure out <em>what's next?</em></h2>
-      <p class="reveal">Whatever brought you here, I'm glad you're here. Start with one thing this week.</p>
+      <p class="reveal">Whatever brought you here, I'm glad you're here. Start with one thing this week. That's genuinely all it takes to stop being the person who finds out too late.</p>
       <div class="join-actions reveal">
         <a class="btn" href="https://forms.gle/pLqpSodiuMmB36Ei8" target="_blank" rel="noreferrer">Join the team</a>
         <a class="btn alt" href="https://forms.gle/1uFr976gMZqtJHcw7" target="_blank" rel="noreferrer">Become a contributor</a>
@@ -516,6 +585,57 @@
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
+
+  /* ---------- the programs I got into ----------
+     Swap these fields when the real roles come in:
+     name, role (what she actually did), logo (path or ""), tone (violet | gold | blue).
+     Leave role empty and the card just says Accepted. */
+  const PROGRAMS = [
+    { name: 'AFS Global STEM Academy', role: '', logo: 'client/public/images/logos/afs.png', tone: 'violet' },
+    { name: 'NYAS Junior Academy', role: '', logo: 'client/public/images/logos/nyas.png', tone: 'gold' },
+    { name: '1000 Girls 1000 Futures', role: '', logo: '', mark: '1000', tone: 'blue' },
+    { name: 'Climate Science Olympiad', role: 'Gold', logo: 'client/public/images/logos/climate_olympiad.png', tone: 'gold' },
+    { name: 'IYMC', role: 'Qualified', logo: '', mark: 'IYMC', tone: 'violet' },
+    { name: 'Stanford Code in Place', role: '', logo: 'client/public/images/logos/stanford_code_in_place.png', tone: 'blue' },
+    { name: 'NASA Space Apps', role: 'Team lead, LUNARIS', logo: 'client/public/images/logos/nasa_space_apps.png', tone: 'violet' }
+  ];
+
+  const card = (p) => {
+    const el = document.createElement('article');
+    el.className = 'pcard';
+    el.dataset.tone = p.tone || 'violet';
+    const top = p.logo
+      ? '<div class="logo"><img src="' + p.logo + '" alt="' + p.name + '" loading="lazy"></div>'
+      : '<div class="logo"><span class="mark">' + (p.mark || p.name) + '</span></div>';
+    el.innerHTML = top +
+      '<h3>' + p.name + '</h3>' +
+      '<span class="role">' + (p.role || 'Accepted') + '</span>';
+    return el;
+  };
+
+  const fillRow = (row, list) => {
+    if (!row) return;
+    const set = list.concat(list);
+    set.forEach(p => row.appendChild(card(p)));
+  };
+  fillRow(document.querySelector('[data-row="a"]'), PROGRAMS);
+  fillRow(document.querySelector('[data-row="b"]'), PROGRAMS.slice().reverse());
+
+  /* ---------- timeline fill + floating nav ---------- */
+  const tl = document.getElementById('tl');
+  const tlFill = document.getElementById('tlFill');
+  const paintTimeline = () => {
+    if (!tl || !tlFill) return;
+    const r = tl.getBoundingClientRect();
+    const wide = window.matchMedia('(min-width:900px)').matches;
+    const span = wide ? r.width : r.height;
+    const seen = Math.min(Math.max((wide ? (window.innerHeight * 0.8 - r.left) : (window.innerHeight * 0.75 - r.top)) / span, 0), 1);
+    if (wide) tlFill.style.width = (seen * 100) + '%';
+    else tlFill.style.height = (seen * 100) + '%';
+  };
+  window.addEventListener('scroll', paintTimeline, { passive: true });
+  window.addEventListener('resize', paintTimeline);
+  paintTimeline();
 
   /* ---------- motion ---------- */
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -593,7 +713,7 @@
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - innerHeight;
       if (prog) prog.style.width = Math.min(100, (y / Math.max(max, 1)) * 100) + '%';
-      if (bar) bar.classList.toggle('stuck', y > 8);
+      if (bar) bar.classList.toggle('float', y > 40);
       if (art && y < innerHeight * 1.6) art.style.transform = 'translateY(' + (y * 0.1).toFixed(1) + 'px)';
       const vel = Math.abs(y - lastY); lastY = y;
       if (track && track.getAnimations) {
