@@ -266,7 +266,7 @@
   .bar{top:0;border:2px solid transparent;border-bottom:1px solid var(--rule);transition:top .5s cubic-bezier(.2,.85,.2,1),margin .5s cubic-bezier(.2,.85,.2,1),border-radius .5s ease,box-shadow .45s ease,background .3s ease,border-color .4s ease}
   .bar.float{top:14px;margin:0 clamp(10px,2vw,20px);border-radius:999px;border-color:var(--ink);background:rgba(251,250,248,.97);box-shadow:0 20px 44px -28px rgba(21,38,92,.7)}
   .bar.float .bar-in{height:56px}
-  .bar.float .nav a{padding:2px 0}
+  .bar.float .nav a:not(.pill){padding:2px 0}
 
   /* ---------- receipts timeline ---------- */
   .receipts{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
